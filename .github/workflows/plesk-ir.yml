@@ -1,0 +1,85 @@
+name: Publish Plesk IR
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: plesk-ir-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/prepare-plesk.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hosseinjalili-ir-plesk
+          path: plesk-output/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: hosseinjalili-ir-plesk
+          path: ${{ runner.temp }}/mirror
+      - name: Publish only generated files to plesk-ir
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/mirror"
+          test -s "$output/index.html"
+          test -s "$output/posts/index.html"
+          test ! -e "$output/CNAME"
+          test ! -e "$output/.github"
+          test ! -e "$output/.git"
+          test ! -e "$output/package.json"
+          if [[ "$(git ls-remote origin refs/heads/master | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo "Skipping outdated build."
+            exit 0
+          fi
+          parent=()
+          ref=refs/heads/plesk-ir
+          if [[ -n "$(git ls-remote origin "$ref")" ]]; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            previous=$(git rev-parse FETCH_HEAD)
+            if [[ "$(git log -1 --format=%s "$previous")" != "Plesk mirror from "* ]]; then
+              echo "::error::plesk-ir has an unmanaged commit. Refusing to replace it."
+              exit 1
+            fi
+            parent=(-p "$previous")
+          fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/plesk.index"
+          export GIT_DIR="$GITHUB_WORKSPACE/.git"
+          export GIT_WORK_TREE="$output"
+          cd "$output"
+          git read-tree --empty
+          git add --force --all -- .
+          tree=$(git write-tree)
+          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" "${parent[@]}" -m "Plesk mirror from $GITHUB_SHA")
+          git push origin "$commit:$ref"
