@@ -1,0 +1,86 @@
+{
+  "title": "مهندس ارشد نرم‌افزار و مدیر فنی پروژه",
+  "titleEn": "Senior Software Engineer & Technical Project Manager",
+  "intro": "بیش از یک دهه است که نرم‌افزارهای سازمانی می‌سازم. در کنار طراحی رابط کاربری و برنامه‌نویسی، تیم توسعه را هدایت می‌کنم و در تصمیم‌های معماری مشارکت دارم.",
+  "introEn": "I’ve spent over a decade building enterprise software. I design interfaces, write code, lead development teams and help shape software architecture.",
+  "projects": [
+    {
+      "id": "7ff71280-2983-4a69-b290-540cf1c59b9d",
+      "title": "BPMS پرگار",
+      "titleEn": "Pargar BPMS",
+      "role": "مدیریت فنی پروژه و توسعهٔ نرم‌افزار",
+      "roleEn": "Technical project management and development",
+      "description": "رابط کاربری OFM را با حفظ بک‌اند موجود برای BPMS بازطراحی و پیاده‌سازی کردم. برای طراحی فرم‌ها از Form.io و برای مدل‌سازی گردش کار از bpmn.io استفاده کردیم. در کنار برنامه‌نویسی، مدیریت تیم و تصمیم‌گیری‌های معماری را با هماهنگی مدیر تولید پیش می‌برم.",
+      "descriptionEn": "I rebuilt the OFM interface for BPMS while keeping the existing backend. We use Form.io for form design and bpmn.io for workflow modeling. I also lead the team and make architecture decisions in consultation with the production manager.",
+      "featured": true,
+      "illustration": "bpms"
+    },
+    {
+      "id": "ef2fa6b4-a993-46c3-ac6e-dcb0d95d35f9",
+      "title": "قفسهٔ هوشمند",
+      "titleEn": "Smart Shelf",
+      "role": "توسعهٔ فول‌استک",
+      "roleEn": "Full-stack development",
+      "description": "به‌جز اپلیکیشن موبایل، تمام بخش‌های نرم‌افزاری قفسهٔ هوشمند را خودم پیاده‌سازی کردم، از رابط وب تا سرویس‌های بک‌اند.",
+      "descriptionEn": "I implemented the entire software system, from the web interface to the backend services, with the exception of the mobile app.",
+      "featured": true,
+      "illustration": "shelf"
+    },
+    {
+      "id": "3415c569-102c-4a49-a843-d0e12954ec58",
+      "title": "رعنا استوری",
+      "titleEn": "Rana Story",
+      "role": "مدیریت پروژه و توسعهٔ وب و موبایل",
+      "roleEn": "Project management, web and mobile development",
+      "description": "در رعنا استوری هم مدیریت پروژه را بر عهده داشتم و هم وب‌سایت و اپلیکیشن موبایل را توسعه دادم.",
+      "descriptionEn": "I managed Rana Story and wrote code for both its website and its mobile app.",
+      "featured": true,
+      "illustration": "rana"
+    },
+    {
+      "id": "5628ce57-0aaf-4d46-b663-b4ee2eb5f45f",
+      "title": "OFM پرگار",
+      "titleEn": "Pargar OFM",
+      "role": "مدیریت پروژه و برنامه‌نویسی",
+      "roleEn": "Project management and software development",
+      "description": "در نسخهٔ قدیمی OFM، هم مدیر پروژه بودم و هم برنامه‌نویس. برای هدایت تیم و تصمیم‌های معماری با مدیر تولید هماهنگ بودم.",
+      "descriptionEn": "I managed the original OFM project and contributed code, coordinating team leadership and architecture decisions with the production manager."
+    },
+    {
+      "id": "1545edb7-3e57-41a1-a0d2-f0b6b1a18495",
+      "title": "کلینیک مدیریت توانیر",
+      "titleEn": "Tavanir Management Clinic",
+      "role": "طراحی تجربهٔ کاربری و توسعهٔ فرانت‌اند",
+      "roleEn": "UI/UX design and frontend development",
+      "description": "طراحی رابط و تجربهٔ کاربری و پیاده‌سازی کامل فرانت‌اند سامانهٔ ارزیابی کارکنان را انجام دادم.",
+      "descriptionEn": "I designed the user experience and implemented the complete frontend for the employee assessment system."
+    },
+    {
+      "id": "5fed3425-9d13-45ef-9b9b-0e68e1b9332d",
+      "title": "تحلیل بنیادی نهایت‌نگر",
+      "titleEn": "Nahayatnegar Fundamental Analysis",
+      "role": "توسعهٔ فول‌استک",
+      "roleEn": "Full-stack development",
+      "description": "در تیم تحلیل بنیادی بازار سرمایه، روی رابط کاربری و سرویس‌های بک‌اند کار کردم.",
+      "descriptionEn": "I contributed to the user interface and backend services for a capital markets analysis platform."
+    },
+    {
+      "id": "7e96cb4a-9a45-4438-98b2-331af1a7ec4a",
+      "title": "ورانگر",
+      "titleEn": "Varanegar",
+      "role": "مدیریت پروژه و مشارکت در توسعه",
+      "roleEn": "Project management and development",
+      "description": "مسئولیت اصلی من مدیریت پروژه بود. در توسعهٔ بخشی از وب‌اپلیکیشن هم مشارکت داشتم.",
+      "descriptionEn": "I primarily managed the project and also contributed code to the web app."
+    },
+    {
+      "id": "39be074b-88bd-48e5-a413-f5ba5147a887",
+      "title": "واژه‌باز",
+      "titleEn": "Vajehbaz",
+      "role": "پروژهٔ شخصی · طراحی و توسعهٔ بازی",
+      "roleEn": "Personal project · Game design and development",
+      "description": "یک بازی آنلاین دونفره برای ساختن واژه‌های فارسی طراحی کردم. بازیکن‌ها با حروف مشترک، در رقابتی زمانی یا امتیازی به مصاف هم می‌روند.",
+      "descriptionEn": "I built a two-player Persian word game. Players use the same set of letters and race against the clock or compete for a target score."
+    }
+  ]
+}

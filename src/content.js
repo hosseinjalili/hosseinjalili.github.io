@@ -1,3 +1,5 @@
+import portfolio from "../content/portfolio.json";
+export { portfolio };
 const givenName = "سید حسین";
 const familyName = "جلیلی حسن کیاده";
 export const profile = {
@@ -19,6 +21,7 @@ export const formatDate = (value, lang = "fa") =>
 
 const pages = {
   "/": profile.name,
+  "/projects/": "پروژه‌ها",
   "/resume/": "رزومه",
   "/posts/": "روزمرگی‌ها",
   "/about/": "دربارهٔ من",
@@ -34,7 +37,8 @@ export function metadata(path, posts, lang = "fa") {
   const post = posts.find((p) => p.url === path);
   if (lang === "en") {
     const labels = {
-      "/": "Senior Full Stack Developer",
+      "/": portfolio.titleEn,
+      "/projects/": "Projects",
       "/resume/": "Résumé",
       "/posts/": "Journal",
       "/about/": "About",
@@ -48,6 +52,7 @@ export function metadata(path, posts, lang = "fa") {
         profile.englishName,
       description:
         post?.excerpt ||
+        (path === "/" && portfolio.introEn) ||
         "The work, résumé and personal journal of " + profile.englishName + ".",
     };
   }
@@ -55,10 +60,11 @@ export function metadata(path, posts, lang = "fa") {
   return {
     title:
       path === "/"
-        ? profile.name + " | توسعه‌دهندهٔ ارشد فول‌استک"
+        ? profile.name + " | " + portfolio.title
         : title + " | " + profile.name,
     description:
       post?.excerpt ||
+      (path === "/" && portfolio.intro) ||
       "پروفایل، رزومه و یادداشت‌های شخصی " +
         profile.name +
         "، توسعه‌دهندهٔ ارشد فول‌استک.",

@@ -5,6 +5,7 @@ import App from "./App";
 import { routes } from "./content";
 import "./style.css";
 import "./home.css";
+import "./portfolio.css";
 
 const root = createRoot(document.getElementById("root"));
 const embedded = document.getElementById("site-data");

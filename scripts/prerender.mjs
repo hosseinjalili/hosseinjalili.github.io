@@ -95,7 +95,7 @@ async function encodeImage(key) {
 }
 try {
   const { default: App } = await server.ssrLoadModule("/src/App.jsx");
-  const { routes, metadata, profile } =
+  const { routes, metadata, profile, portfolio } =
     await server.ssrLoadModule("/src/content.js");
   const { recommendations } = await server.ssrLoadModule("/src/resume.js");
   const { mediaId, mediaKey } = await server.ssrLoadModule("/src/media.jsx");
@@ -111,6 +111,9 @@ try {
   const posts = articleRecords(journal, renderBody);
   const postsByLanguage = { fa: posts, en: articleRecords(journal, renderBody, "en") };
   const sources = new Set(recommendations.map((recommendation) => recommendation.photo));
+  for (const project of portfolio.projects) {
+    if (project.cover) sources.add(project.cover);
+  }
   for (const post of [...posts, ...postsByLanguage.en]) {
     if (post.cover) sources.add(post.cover);
     for (const [, src] of post.html.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/gi)) sources.add(src);

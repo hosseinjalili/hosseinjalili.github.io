@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { profile, formatDate, metadata } from "./content";
+import { profile, portfolio, formatDate, metadata } from "./content";
 import {
   employers,
   education,
@@ -7,6 +7,7 @@ import {
   topSkills,
   workDuration,
 } from "./resume";
+import { Statistics, Projects, Contact } from "./Portfolio";
 import about from "../_pages/about.md";
 import portraitPreview from "./assets/hossein-preview.webp?inline";
 import { Media, MediaImage, useArticleHtml } from "./media";
@@ -19,9 +20,10 @@ const arrow = <i className="arrow" aria-hidden="true" />;
 
 const nav = [
   ["/", "خانه", "Home"],
+  ["/projects/", "پروژه‌ها", "Projects"],
   ["/resume/", "رزومه", "Résumé"],
-  ["/posts/", "بلاگ", "Journal"],
-  ["/about/", "درباره", "About"],
+  ["/posts/", "نوشته‌ها", "Journal"],
+  ["/about/", "درباره من", "About"],
 ];
 
 function Theme() {
@@ -58,7 +60,7 @@ function Header({ path, posts }) {
       ? "/posts/"
       : path;
   return (
-    <header className="header wrap">
+    <header id="top" className="header wrap" tabIndex={-1}>
       <Link
         className="brand"
         href="/"
@@ -98,7 +100,7 @@ function Art({ slug, cover, featured = false }) {
         <MediaImage
           src={cover}
           alt=""
-          loading={featured ? "eager" : "lazy"}
+          loading="eager"
           fetchPriority={featured ? undefined : "low"}
           decoding="async"
         />
@@ -147,7 +149,10 @@ function Portrait() {
       <div
         className="photo"
         role="img"
-        aria-label={t(profile.name + " در طبیعت", profile.englishName + " outdoors")}
+        aria-label={t(
+          profile.name + " در طبیعت",
+          profile.englishName + " outdoors",
+        )}
         style={{ "--portrait-preview": `url(${portraitPreview})` }}
       />
       <figcaption dir="ltr" lang="en">
@@ -191,12 +196,22 @@ function HomeCareer() {
       </div>
       <div id="career-position" className="career-position" aria-live="polite">
         <div className="career-detail" key={company.website}>
-          <h3>{t(...role.title)}</h3>
+          <h3>{t(...(company.overviewTitle ?? role.title))}</h3>
           <p className="career-tenure">
-            {t("مدت همکاری", "Time at company")} ·{" "}
-            {workDuration(company.positions, lang, today)}
+            {company.focus ? (
+              t(...company.focus)
+            ) : (
+              <>
+                {t("مدت همکاری", "Time at company")} ·{" "}
+                {workDuration(company.positions, lang, today)}
+              </>
+            )}
           </p>
-          {role.note && <p>{t(...role.note)}</p>}
+          {company.overview ? (
+            <p>{t(...company.overview)}</p>
+          ) : (
+            role.note && <p>{t(...role.note)}</p>
+          )}
         </div>
       </div>
     </section>
@@ -213,27 +228,34 @@ function Home({ posts }) {
           <div className="cinema-copy">
             <p className="eyebrow">
               <b aria-hidden="true" />
-              {t("توسعه‌دهندهٔ ارشد فول‌استک", "Senior Full Stack Developer")}
+              {t(portfolio.title, portfolio.titleEn)}
             </p>
             <h1 id="home-title">
               {t(profile.givenName, "Hossein")}{" "}
               <span>{t(profile.familyName, "Jalili HasanKiadeh")}</span>
             </h1>
             <p className="cinema-intro">
-              {t(
-                "از طراحی رابط تا ساخت نرم‌افزار و ابزارهای هوش مصنوعی.",
-                "From interface design to software engineering and AI tools.",
-              )}
+              {t(portfolio.intro, portfolio.introEn)}
             </p>
             <div className="actions">
-              <Link className="button career-jump" href="#career">
-                {t("مسیر کاری", "Explore my work")}
+              <Link
+                className="button career-jump"
+                href={
+                  portfolio.projects.some((p) => p.featured)
+                    ? "#projects"
+                    : "/projects/"
+                }
+              >
+                {t("مشاهدهٔ پروژه‌ها", "View projects")}
                 <span className="down-arrow" aria-hidden="true">
                   ↓
                 </span>
               </Link>
-              <Link className="textlink" href="/posts/">
-                {t("بلاگ شخصی", "Personal journal")} {arrow}
+              <Link className="textlink" href="#career">
+                {t("مسیر کاری", "Career")}
+              </Link>
+              <Link className="textlink" href="#contact">
+                {t("ارتباط با من", "Contact")}
               </Link>
             </div>
           </div>
@@ -251,6 +273,8 @@ function Home({ posts }) {
         </div>
       </section>
       <div className="home-scroll-progress" aria-hidden="true" />
+      <Statistics />
+      <Projects />
       <div className="wrap home-chapters">
         <HomeCareer />
         <section className="home-journal" aria-labelledby="home-journal-title">
@@ -344,7 +368,9 @@ function Article({ post }) {
         <em>.</em>
       </h1>
       <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
-      {!post.coverInBody && <Art slug={post.slug} cover={post.cover} featured />}
+      {!post.coverInBody && (
+        <Art slug={post.slug} cover={post.cover} featured />
+      )}
       <div
         className="prose"
         lang={post.language}
@@ -675,6 +701,7 @@ function Page({ path, posts }) {
   let page;
   if (post) page = <Article post={post} />;
   else if (path === "/") page = <Home posts={posts} />;
+  else if (path === "/projects/") page = <Projects all />;
   else if (path === "/resume/") page = <Resume />;
   else if (path === "/about/") page = <About />;
   else if (["/posts/", "/categories/", "/tags/"].includes(path))
@@ -698,6 +725,7 @@ function Page({ path, posts }) {
         {page}
       </main>
       <footer id="site-footer" className="wrap">
+        <Contact />
         <div className="footer-socials">
           <a href={profile.github} lang="en" dir="ltr">
             <img
@@ -726,6 +754,9 @@ function Page({ path, posts }) {
             <span className="editor-pencil" aria-hidden="true" />
           </a>
         )}
+        <a href="#top" className="to-top">
+          {t("بازگشت به بالا", "Back to top")} <span aria-hidden="true">↑</span>
+        </a>
       </footer>
     </>
   );

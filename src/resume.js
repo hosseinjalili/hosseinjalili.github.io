@@ -2,6 +2,14 @@ export const employers = [
   {
     name: ["رویای سبز نرم‌افزارهای آینده", "FuSoft"],
     shortName: "فیوسافت",
+    overviewTitle: [
+      "مهندس ارشد نرم‌افزار و مدیر فنی پروژه",
+      "Senior Software Engineer & Technical Project Manager",
+    ],
+    overview: [
+      "در فیوسافت کارم را با توسعهٔ فول‌استک شروع کردم و به‌تدریج مدیریت پروژه را هم بر عهده گرفتم. هنوز در کنار هدایت تیم، کد می‌نویسم.",
+      "I started as a full-stack developer at FuSoft and gradually took on project management. I still write code alongside leading the team.",
+    ],
     website: "https://fusoft-co.com/",
     positions: [
       { title: ["رئیس هیئت‌مدیره", "Chairman of the Board"], start: "2021-04" },
@@ -42,8 +50,8 @@ export const employers = [
         start: "2017-08",
         end: "2018-04",
         note: [
-          "توسعهٔ فول‌استک در تیم N2Funda فیوسافت.",
-          "Full-stack development on FuSoft’s N2Funda team.",
+          "رابط کاربری و سرویس‌های بک‌اند سامانهٔ تحلیل بنیادی را در تیم N2Funda توسعه دادم.",
+          "I worked on the user interface and backend services for the N2Funda analysis platform.",
         ],
       },
     ],
@@ -51,6 +59,15 @@ export const employers = [
   {
     name: ["شرکت برید سامانه نوین", "Baridsoft"],
     shortName: "برید سامانه",
+    focus: ["پروژه‌های OFM و BPMS پرگار", "Pargar OFM and BPMS"],
+    overviewTitle: [
+      "مدیر پروژه و توسعه‌دهندهٔ نرم‌افزار",
+      "Project Manager & Software Developer",
+    ],
+    overview: [
+      "همکاری‌ام با برید از تیم برون‌سپاری فیوسافت شروع شد. امروز در کنار برنامه‌نویسی، مدیریت پروژه را بر عهده دارم و با هماهنگی مدیر تولید، تیم را هدایت می‌کنم و دربارهٔ معماری تصمیم می‌گیرم.",
+      "I began working with Baridsoft on FuSoft’s outsourced development team. I now manage projects and write code, coordinating team leadership and architecture decisions with the production manager.",
+    ],
     website: "https://baridsoft.net/",
     positions: [
       {
@@ -71,7 +88,7 @@ function monthIndex(value) {
   return year * 12 + month - 1;
 }
 
-export function workDuration(positions, lang, today = new Date()) {
+export function workMonths(positions, today = new Date()) {
   const currentMonth = today.getUTCFullYear() * 12 + today.getUTCMonth();
   const periods = positions
     .map(({ start, end }) => [
@@ -88,6 +105,11 @@ export function workDuration(positions, lang, today = new Date()) {
     coveredThrough = Math.max(coveredThrough, last);
   }
 
+  return total;
+}
+
+export function workDuration(positions, lang, today = new Date()) {
+  const total = workMonths(positions, today);
   const years = Math.floor(total / 12);
   const months = total % 12;
   if (lang === "fa") {

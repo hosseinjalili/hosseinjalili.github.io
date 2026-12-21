@@ -62,3 +62,37 @@ content:
             label: متن انگلیسی (اختیاری)
             description: متن انگلیسی را اینجا بنویسید یا بچسبانید. در صورت خالی بودن، متن فارسی نمایش داده می‌شود.
             type: rich-text
+  - name: portfolio
+    label: معرفی و پروژه‌ها
+    type: file
+    path: content/portfolio.json
+    format: json
+    fields:
+      - { name: title, label: عنوان حرفه‌ای, type: string, required: true }
+      - { name: titleEn, label: عنوان انگلیسی, type: string, required: true }
+      - { name: intro, label: معرفی فارسی, type: text, required: true }
+      - { name: introEn, label: معرفی انگلیسی, type: text, required: true }
+      - name: projects
+        label: پروژه‌ها
+        description: سه پروژهٔ منتخب اول به ترتیب این فهرست در صفحهٔ اصلی دیده می‌شوند.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - { name: id, type: uuid, hidden: true }
+          - { name: illustration, type: string, hidden: true }
+          - { name: title, label: نام فارسی, type: string, required: true }
+          - { name: titleEn, label: نام انگلیسی, type: string, required: true }
+          - { name: role, label: نقش من, type: string, required: true }
+          - { name: roleEn, label: نقش به انگلیسی, type: string, required: true }
+          - { name: description, label: معرفی پروژه, type: text, required: true }
+          - { name: descriptionEn, label: معرفی انگلیسی, type: text, required: true }
+          - { name: featured, label: منتخب صفحهٔ اصلی, type: boolean, default: false }
+          - name: cover
+            type: image
+            label: تصویر دلخواه به‌جای طرح پیش‌فرض
+            options:
+              extensions: [jpg, jpeg, png, webp, avif]
+              rename: safe
