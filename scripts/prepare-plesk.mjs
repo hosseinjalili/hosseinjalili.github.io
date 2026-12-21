@@ -33,6 +33,8 @@ async function add(path) {
     }
     // Keep the existing .com canonical, including React's navigation metadata.
     const page = raw
+      // Use the same destination as the client before JavaScript runs.
+      .replace(/ href="[^"]*" data-ir-href="(https:\/\/[^"]+)"/g, ' href="$1"')
       .replace('href="' + primary + '/feed.xml"', 'href="' + site + '/feed.xml"')
       .replace('property="og:image" content="' + primary + '/', 'property="og:image" content="' + site + '/');
     assert(page.includes('rel="canonical" href="' + primary + '/'));

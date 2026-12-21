@@ -89,6 +89,9 @@ content:
           - { name: roleEn, label: نقش به انگلیسی, type: string, required: true }
           - { name: description, label: معرفی پروژه, type: text, required: true }
           - { name: descriptionEn, label: معرفی انگلیسی, type: text, required: true }
+          - { name: website, label: لینک وب‌سایت یا بازی (https), type: string }
+          - { name: websiteIr, label: لینک جایگزین برای دامنهٔ ایران (اختیاری), type: string }
+          - { name: isGame, label: نمایش لینک به‌عنوان بازی, type: boolean, default: false }
           - { name: featured, label: منتخب صفحهٔ اصلی, type: boolean, default: false }
           - name: cover
             type: image

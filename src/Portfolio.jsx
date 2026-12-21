@@ -66,6 +66,60 @@ export function Statistics() {
   );
 }
 
+function httpsUrl(value) {
+  if (!value) return;
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && !url.username && !url.password)
+      return url.href;
+  } catch {
+    return;
+  }
+}
+
+function ProjectLink({ project, detail = false }) {
+  const { t } = useLanguage();
+  const primary = httpsUrl(project.website);
+  const mirror = httpsUrl(project.websiteIr);
+  const onMirror =
+    typeof window !== "undefined" &&
+    /^(www\.)?hosseinjalili\.ir$/i.test(window.location.hostname);
+  const href = onMirror && mirror ? mirror : primary;
+  if (!href) return null;
+  const label = project.isGame
+    ? t("اجرای بازی", "Play game")
+    : t("مشاهدهٔ سایت", "Visit website");
+  const name = t(project.title, project.titleEn);
+  return (
+    <a
+      href={href}
+      data-ir-href={import.meta.env.SSR ? mirror : undefined}
+      className={detail ? "project-link button" : "project-link"}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t(
+        label + " " + name + " (در زبانهٔ جدید)",
+        label + " · " + name + " (opens in a new tab)",
+      )}
+    >
+      {label}
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M14 4h6v6M20 4L10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5" />
+      </svg>
+    </a>
+  );
+}
+
 function ProjectInfo({ project, onClose }) {
   const { t } = useLanguage();
   const ref = useRef(null);
@@ -103,6 +157,7 @@ function ProjectInfo({ project, onClose }) {
           <h2 id="project-detail">{t(project.title, project.titleEn)}</h2>
           <p className="project-role">{t(project.role, project.roleEn)}</p>
           <p>{t(project.description, project.descriptionEn)}</p>
+          <ProjectLink project={project} detail />
         </div>
       </div>
     </dialog>
@@ -137,31 +192,36 @@ export function Projects({ all = false }) {
       </div>
       <div className="featured-grid">
         {featured.map((p) => (
-          <button
-            className="project"
-            key={p.id}
-            aria-haspopup="dialog"
-            onClick={() => select(p)}
-          >
-            <span className="project-art">
-              <ProjectDiagram project={p} />
-            </span>
-            <span className="project-title">
-              {t(p.title, p.titleEn)}
-              {arrow}
-            </span>
-            <span className="project-role">{t(p.role, p.roleEn)}</span>
-          </button>
+          <div key={p.id}>
+            <button
+              className="project"
+              aria-haspopup="dialog"
+              onClick={() => select(p)}
+            >
+              <span className="project-art">
+                <ProjectDiagram project={p} />
+              </span>
+              <span className="project-title">
+                {t(p.title, p.titleEn)}
+                {arrow}
+              </span>
+              <span className="project-role">{t(p.role, p.roleEn)}</span>
+            </button>
+            <ProjectLink project={p} />
+          </div>
         ))}
       </div>
       {all && more.length > 0 && (
         <div className="project-list">
           {more.map((p) => (
-            <button key={p.id} aria-haspopup="dialog" onClick={() => select(p)}>
-              <strong>{t(p.title, p.titleEn)}</strong>
-              <span className="project-role">{t(p.role, p.roleEn)}</span>
-              {arrow}
-            </button>
+            <div className="project-row" key={p.id}>
+              <button aria-haspopup="dialog" onClick={() => select(p)}>
+                <strong>{t(p.title, p.titleEn)}</strong>
+                <span className="project-role">{t(p.role, p.roleEn)}</span>
+                {arrow}
+              </button>
+              <ProjectLink project={p} />
+            </div>
           ))}
         </div>
       )}
