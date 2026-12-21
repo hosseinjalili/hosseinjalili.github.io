@@ -35,7 +35,8 @@
       "description": "در رعنا استوری هم مدیریت پروژه را بر عهده داشتم و هم وب‌سایت و اپلیکیشن موبایل را توسعه دادم.",
       "descriptionEn": "I managed Rana Story and wrote code for both its website and its mobile app.",
       "featured": true,
-      "illustration": "rana"
+      "illustration": "rana",
+      "website": "https://ranastory.com/"
     },
     {
       "id": "5628ce57-0aaf-4d46-b663-b4ee2eb5f45f",
@@ -80,7 +81,10 @@
       "role": "پروژهٔ شخصی · طراحی و توسعهٔ بازی",
       "roleEn": "Personal project · Game design and development",
       "description": "یک بازی آنلاین دونفره برای ساختن واژه‌های فارسی طراحی کردم. بازیکن‌ها با حروف مشترک، در رقابتی زمانی یا امتیازی به مصاف هم می‌روند.",
-      "descriptionEn": "I built a two-player Persian word game. Players use the same set of letters and race against the clock or compete for a target score."
+      "descriptionEn": "I built a two-player Persian word game. Players use the same set of letters and race against the clock or compete for a target score.",
+      "website": "https://play.fusoft-co.com/",
+      "websiteIr": "https://vb.fusoft.ir/",
+      "isGame": true
     }
   ]
 }
