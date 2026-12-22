@@ -44,6 +44,7 @@ export async function printResume({ server, output, origin }) {
     new URL("resume-print.css", import.meta.url),
     "utf8",
   );
+  const paperRules = [fontCss];
   const browser = await launch();
   try {
     for (const lang of ["fa", "en"]) {
@@ -87,6 +88,12 @@ export async function printResume({ server, output, origin }) {
           );
         });
       }, label);
+      // Reuse each fitted page's exact type scale for native browser printing.
+      scales.forEach((scale, index) => {
+        paperRules.push(
+          `html[lang="${lang}"] .resume-paper .sheet:nth-of-type(${index + 1}) { --scale: ${scale / 100}; }`,
+        );
+      });
       const pdf = await page.pdf({
         preferCSSPageSize: true,
         printBackground: true,
@@ -99,6 +106,7 @@ export async function printResume({ server, output, origin }) {
       console.log("Résumé", lang, scales, pdf.length, "bytes");
       await page.close();
     }
+    await writeFile(join(output, "resume/print-fonts.css"), paperRules.join("\n"));
   } finally {
     await browser.close();
   }

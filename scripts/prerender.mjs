@@ -53,11 +53,11 @@ const hero = dataUrl("image/webp", await sharp(portraitFile)
   .resize({ width: 848, withoutEnlargement: true })
   .webp({ quality: 80, effort: 6 })
   .toBuffer());
-const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'";
+const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'";
 const template = shell
   .replace("<head>", () => `<head>\n    <meta http-equiv="Content-Security-Policy" content="${policy}">`)
   .replace('href="/favicon.svg"', () => `href="${icon}"`)
-  .replace(stylesheet[0], () => `<style>${layoutCss}</style><!--primary-font-->`)
+  .replace(stylesheet[0], () => `<style data-site-layout>${layoutCss}</style><!--primary-font-->`)
   .replace(script[0], "")
   .replace("</body>", () => "<!--embedded-site-->\n</body>");
 const escape = (value) =>

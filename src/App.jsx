@@ -19,6 +19,7 @@ import {
   workDuration,
 } from "./resume";
 import CaseStudy from "./CaseStudy";
+import ResumePrintButton from "./ResumePrintButton";
 import { Statistics, Projects, Contact } from "./Portfolio";
 import about from "../_pages/about.md";
 import portraitPreview from "./assets/hossein-preview.webp?inline";
@@ -468,17 +469,18 @@ function Resume() {
           {t("English PDF", "دانلود نسخهٔ فارسی")}
         </a>
         <Link className="textlink" href={profile.linkedin}>
-          {t("پروفایل لینکدین", "LinkedIn profile")} {arrow}
+          {t("پروفایل لینکدین", "LinkedIn profile")}
         </Link>
-        <a
-          className="textlink"
-          href={resumePath(lang)}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={t("باز کردن فایل PDF در برگهٔ جدید برای چاپ", "Open the PDF in a new tab to print")}
-        >
-          {t("چاپ PDF", "Print PDF")}
-        </a>
+        <ResumePrintButton>
+          <svg
+            width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"
+            strokeLinecap="round" aria-hidden="true"
+          >
+            <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1" />
+          </svg>
+          {t("چاپ", "Print")}
+        </ResumePrintButton>
       </div>
       <dl className="resume-list">
         <dt>
