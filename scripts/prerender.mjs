@@ -1,3 +1,5 @@
+import { generateCards } from "./share-cards.mjs";
+import { shareTags } from "../src/share.js";
 import { printResume } from "./print-resume.mjs";
 import { access, readFile, writeFile, mkdir, cp, unlink } from "node:fs/promises";
 import { join, dirname, extname, posix, resolve } from "node:path";
@@ -149,17 +151,24 @@ try {
       urlPath: (lang === "en" ? "/en" : "") + path,
     })),
   );
+  const cards = await generateCards({pages, postsByLanguage, output, server, fontCss, portrait, media, mediaKey});
   for (const { path, lang, urlPath } of pages) {
     const localPosts = postsByLanguage[lang];
     const { title, description } = metadata(path, localPosts, lang);
-    const url = escape(new URL(urlPath, origin).href);
+    const url = new URL(urlPath, origin).href;
+    const tags = shareTags({
+      url, lang, title, description, card: cards[urlPath],
+      name: lang === "fa" ? profile.name : profile.englishName,
+      article: localPosts.some(p => p.url === path),
+    });
     const meta = [
       "<title>" + escape(title) + "</title>",
       '<meta name="description" content="' + escape(description) + '">',
-      '<meta property="og:title" content="' + escape(title) + '">',
-      '<meta property="og:description" content="' + escape(description) + '">',
-      '<meta property="og:image" content="' + origin + '/media/hossein.webp">',
-      '<link rel="canonical" href="' + url + '">',
+      ...Object.entries(tags).map(([key, value]) => {
+        const attr = key.startsWith("og:") ? "property" : "name";
+        return `<meta ${attr}="${key}" content="${escape(value)}">`;
+      }),
+      '<link rel="canonical" href="' + escape(url) + '">',
     ].join("\n");
     const file = join(output, urlPath, path.endsWith("/") ? "index.html" : "");
     if (!file.startsWith(output + "/"))
@@ -172,7 +181,7 @@ try {
     const otherMedia = Object.fromEntries(Object.entries(media).filter(
       ([key]) => !content.includes(`data-site-media="${mediaId(key)}"`),
     ));
-    const siteData = JSON.stringify({ posts: postsByLanguage, media: otherMedia }).replaceAll("<", "\\u003c");
+    const siteData = JSON.stringify({ posts: postsByLanguage, media: otherMedia, cards }).replaceAll("<", "\\u003c");
     await writeFile(
       file,
       template
@@ -180,7 +189,8 @@ try {
           'lang="fa" dir="rtl"',
           lang === "en" ? 'lang="en" dir="ltr"' : 'lang="fa" dir="rtl"',
         )
-        .replace("<!--page-meta-->", () => meta)
+        .replace("<!--page-meta-->", "")
+        .replace(/<meta charset="utf-8"\s*\/?>/i, tag => tag + "\n" + meta)
         .replace("<!--page-content-->", () => `<!--email_off-->${content}<!--/email_off-->`)
         .replace("<!--embedded-site-->", () =>
           `<style>:root{--portrait:url(${portrait})}\n${fontCss}</style>\n` +

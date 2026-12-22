@@ -38,7 +38,7 @@ async function add(path) {
       // Use the same destination as the client before JavaScript runs.
       .replace(/ href="[^"]*" data-ir-href="(https:\/\/[^"]+)"/g, ' href="$1"')
       .replace('href="' + primary + '/feed.xml"', 'href="' + site + '/feed.xml"')
-      .replace('property="og:image" content="' + primary + '/', 'property="og:image" content="' + site + '/');
+      .replace(/(<meta (?:property="og:(?:url|image)"|name="twitter:image") content=")https:\/\/hosseinjalili\.com\//g, "$1" + site + "/");
     assert(page.includes('rel="canonical" href="' + primary + '/'));
     assert(page.includes('href="' + site + '/feed.xml"'));
     await writeFile(dest, page);

@@ -75,6 +75,16 @@ export function metadata(path, posts, lang = "fa") {
           description: project.summary,
         };
   const post = posts.find((p) => p.url === path);
+  const excerpt = post?.html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&(?:amp|quot|lt|gt|#39);/g, entity => ({
+      "&amp;": "&", "&quot;": '"', "&lt;": "<", "&gt;": ">", "&#39;": "'",
+    })[entity])
+    .replace(/\s+/g, " ").trim();
+  const bio = lang === "en" ? portfolio.introEn : portfolio.intro;
+  const description = post
+    ? (excerpt || post.title.trim()).slice(0, 220)
+    : ["/", "/resume/", "/about/"].includes(path) ? bio : "";
   if (lang === "en") {
     const labels = {
       "/": portfolio.titleEn,
@@ -87,24 +97,22 @@ export function metadata(path, posts, lang = "fa") {
     };
     return {
       title:
-        (post?.title || labels[path] || "Page not found") +
+        (post?.title.trim() || labels[path] || "Page not found") +
         " | " +
         profile.englishName,
       description:
-        post?.excerpt ||
-        (path === "/" && portfolio.introEn) ||
+        description ||
         "The work, résumé and personal journal of " + profile.englishName + ".",
     };
   }
-  const title = post?.title || pages[path] || "صفحه پیدا نشد";
+  const title = post?.title.trim() || pages[path] || "صفحه پیدا نشد";
   return {
     title:
       path === "/"
         ? profile.name + " | " + portfolio.title
         : title + " | " + profile.name,
     description:
-      post?.excerpt ||
-      (path === "/" && portfolio.intro) ||
+      description ||
       "پروفایل، رزومه و یادداشت‌های شخصی " +
         profile.name +
         "، توسعه‌دهندهٔ ارشد فول‌استک.",

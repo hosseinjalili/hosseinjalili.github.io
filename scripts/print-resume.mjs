@@ -4,7 +4,7 @@ import { chromium } from "playwright-core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-async function launch() {
+export async function launch() {
   if (process.env.CHROME_PATH)
     return chromium.launch({ executablePath: process.env.CHROME_PATH });
   if (process.platform !== "linux")

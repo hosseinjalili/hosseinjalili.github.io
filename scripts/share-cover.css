@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f1e6;
+  color: #281e1d;
+  font-family: "Vazirmatn Variable", sans-serif;
+}
+main {
+  width: 1200px;
+  height: 630px;
+  display: grid;
+  grid-template-columns: 660px 540px;
+  --rust: #902f2f;
+  --panel: #713335;
+}
+article {
+  display: grid;
+  grid-template-rows: 90px 1fr 65px;
+  padding: 41px 53px 36px 53px;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 27px;
+  font-weight: 610;
+  line-height: 1.3;
+}
+header b {
+  font-size: 66px;
+  letter-spacing: -0.09em;
+  font-weight: 920;
+  line-height: 1;
+}
+header b span {
+  color: var(--rust);
+}
+header div {
+  border-inline-start: 2px solid #cbb299;
+  padding-inline-start: 22px;
+  color: var(--rust);
+  max-width: 445px;
+}
+section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  align-items: stretch;
+  min-height: 0;
+}
+h1,
+p {
+  margin: 0;
+  text-align: match-parent;
+  flex: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: 81px;
+  font-weight: 880;
+  line-height: 1.25;
+  max-height: 236px;
+  letter-spacing: -0.025em;
+}
+p {
+  font-size: 34px;
+  font-weight: 540;
+  line-height: 1.42;
+  color: #6b4038;
+  max-height: 113px;
+}
+:lang(en) h1 {
+  font-size: 74px;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  max-height: 218px;
+}
+:lang(en) p {
+  font-size: 32px;
+  line-height: 1.3;
+  max-height: 126px;
+}
+footer {
+  font-size: 26px;
+  font-weight: 540;
+  color: #594943;
+  border-top: 2px solid #dbcbb7;
+  padding-top: 18px;
+  gap: 14px;
+}
+footer i {
+  width: 32px;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--rust);
+}
+aside {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background-color: var(--panel);
+  background-image: radial-gradient(#ffe9c325 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+aside::before,
+aside::after {
+  content: "";
+  border: 1.5px solid #ffe8bf60;
+  border-radius: 50%;
+  height: 579px;
+  width: 579px;
+  position: absolute;
+  z-index: 0;
+}
+aside::after {
+  height: 688px;
+  width: 688px;
+}
+aside > * {
+  z-index: 1;
+}
+.land,
+.bleed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portrait {
+  width: 432px;
+  height: 518px;
+  border-radius: 230px 230px 15px 15px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 4px #f5d7a8,
+    0 0 0 15px var(--panel),
+    0 0 0 16px #ffd89980;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 8%;
+}
+[data-kind="resume"] {
+  --panel: #243f44;
+}
+[data-kind="about"] {
+  --panel: #825338;
+}
+[data-kind="about"] .portrait {
+  border-radius: 50%;
+  height: 432px;
+}
+[data-kind="resume"] .portrait {
+  border-radius: 12px;
+  transform: rotate(-5deg);
+  height: 443px;
+  width: 402px;
+  box-shadow:
+    0 0 0 16px #fffaf0,
+    22px 28px 0 12px #dfa566;
+}
+[data-kind="projects"],
+[data-kind="smart-shelf"],
+[data-kind="fundamental-analysis"] {
+  --panel: #175355;
+}
+[data-kind="pargar-bpms"] {
+  --panel: #223d66;
+}
+[data-kind="varanegar"],
+[data-kind="assessment"] {
+  --panel: #173b51;
+}
+[data-kind="rana-story"] {
+  --panel: #9f4130;
+}
+[data-kind="vajehbaz"] {
+  --panel: #452c65;
+}
+.single {
+  max-width: 459px;
+  max-height: 524px;
+  border-radius: 14px;
+  box-shadow: 0 22px 38px #100f2360;
+}
+.chart {
+  transform: rotate(-5deg);
+}
+.decks,
+.phones {
+  position: absolute;
+  inset: 0;
+}
+.decks img {
+  position: absolute;
+  display: block;
+  width: 480px;
+  border-radius: 12px;
+  box-shadow: 0 24px 45px #17213a70;
+  outline: 4px solid #fff8eb;
+}
+.decks img:first-child {
+  top: 82px;
+  left: 85px;
+  transform: rotate(6deg);
+  max-height: 282px;
+  object-fit: cover;
+  object-position: top;
+}
+.decks img:last-child {
+  bottom: 87px;
+  left: 23px;
+  transform: rotate(-5deg);
+}
+[data-kind="projects"] .decks img:last-child {
+  transform: rotate(-8deg);
+  bottom: 102px;
+}
+.phones img {
+  position: absolute;
+  width: 198px;
+  top: 109px;
+  left: calc(50% - 99px);
+  border-radius: 28px;
+  outline: 4px solid #161123;
+  box-shadow: 0 14px 50px #13023195;
+  transform: translateX(-154px) rotate(-9deg);
+}
+.phones img:nth-child(3) {
+  transform: translateX(154px) rotate(9deg);
+}
+.phones img:nth-child(2) {
+  transform: none;
+  width: 244px;
+  top: 52px;
+  left: 148px;
+  z-index: 2;
+}

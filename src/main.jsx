@@ -2,7 +2,9 @@ import React from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import App from "./App";
-import { routes } from "./content";
+import { routes, profile, metadata } from "./content";
+import { shareTags } from "./share";
+import { localPath } from "./locale";
 import "./style.css";
 import "./home.css";
 import "./portfolio.css";
@@ -14,25 +16,40 @@ const media = site?.media ?? null;
 const recordsByLanguage = new Map(Object.entries(site?.posts ?? {}));
 if (media) {
   for (const image of document.querySelectorAll("img[data-site-media]")) {
-    media[decodeURIComponent(image.dataset.siteMedia)] = image.getAttribute("src");
+    media[decodeURIComponent(image.dataset.siteMedia)] =
+      image.getAttribute("src");
   }
 }
 if (import.meta.env.DEV) {
-  document.documentElement.style.setProperty("--portrait", 'url("/media/hossein.webp")');
+  document.documentElement.style.setProperty(
+    "--portrait",
+    'url("/media/hossein.webp")',
+  );
   Promise.all([
     import("marked"),
     import("dompurify"),
     import("./records"),
     import("../content/journal.json"),
-  ]).then(([{ marked }, { default: DOMPurify }, { articleRecords }, { default: journal }]) => {
-    for (const lang of ["fa", "en"]) {
-      recordsByLanguage.set(
-        lang,
-        articleRecords(journal, (body) => DOMPurify.sanitize(marked.parse(body)), lang),
-      );
-    }
-    render();
-  });
+  ]).then(
+    ([
+      { marked },
+      { default: DOMPurify },
+      { articleRecords },
+      { default: journal },
+    ]) => {
+      for (const lang of ["fa", "en"]) {
+        recordsByLanguage.set(
+          lang,
+          articleRecords(
+            journal,
+            (body) => DOMPurify.sanitize(marked.parse(body)),
+            lang,
+          ),
+        );
+      }
+      render();
+    },
+  );
 }
 
 function readPage(url) {
@@ -59,6 +76,29 @@ function readPage(url) {
 function render(page = readPage(new URL(location.href))) {
   document.documentElement.lang = page.lang;
   document.documentElement.dir = page.lang === "en" ? "ltr" : "rtl";
+  const path = localPath(page.path, page.lang);
+  const card = site?.cards?.[path];
+  if (card) {
+    const tags = shareTags({
+      url: new URL(
+        path,
+        location.origin === "null"
+          ? "https://hosseinjalili.com"
+          : location.origin,
+      ).href,
+      lang: page.lang,
+      card,
+      ...metadata(page.path, page.posts, page.lang),
+      name: page.lang === "fa" ? profile.name : profile.englishName,
+      article: page.posts.some((post) => post.url === page.path),
+    });
+    for (const [key, content] of Object.entries(tags)) {
+      const attr = key.startsWith("og:") ? "property" : "name";
+      document
+        .querySelector(`meta[${attr}="${key}"]`)
+        ?.setAttribute("content", content);
+    }
+  }
   root.render(<App {...page} media={media} />);
 }
 
@@ -73,7 +113,8 @@ document.addEventListener("click", (event) => {
     event.shiftKey ||
     event.altKey ||
     !(event.target instanceof Element)
-  ) return;
+  )
+    return;
   const anchor = event.target.closest("a[href]");
   if (
     !anchor ||
@@ -81,11 +122,16 @@ document.addEventListener("click", (event) => {
     anchor.hasAttribute("download") ||
     (anchor.target && anchor.target !== "_self") ||
     anchor.getAttribute("href").startsWith("#")
-  ) return;
+  )
+    return;
   const url = new URL(anchor.href);
   if (url.hash) return;
   const page = readPage(url);
-  if (!routes.includes(page.path) && !page.posts.some((post) => post.url === page.path)) return;
+  if (
+    !routes.includes(page.path) &&
+    !page.posts.some((post) => post.url === page.path)
+  )
+    return;
 
   event.preventDefault();
   if (url.href !== location.href) history.pushState(null, "", url);
