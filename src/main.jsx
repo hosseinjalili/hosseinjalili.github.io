@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import { routes, profile, metadata } from "./content";
+import { searchData, updateSearchHead } from "./search";
 import { shareTags } from "./share";
 import { localPath } from "./locale";
 import "./style.css";
@@ -78,6 +79,18 @@ function render(page = readPage(new URL(location.href))) {
   document.documentElement.dir = page.lang === "en" ? "ltr" : "rtl";
   const path = localPath(page.path, page.lang);
   const card = site?.cards?.[path];
+  if (site?.cards) {
+    const route = card ? page.path : "/404.html";
+    updateSearchHead(
+      searchData({
+        path: route,
+        lang: page.lang,
+        posts: page.posts,
+        englishPosts: recordsByLanguage.get("en"),
+        card,
+      }),
+    );
+  }
   if (card) {
     const tags = shareTags({
       url: new URL(

@@ -11,7 +11,7 @@ import { articleRecords } from "../src/records.js";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 
-const origin = "https://hosseinjalili.com";
+
 const output = resolve("dist");
 const shell = await readFile(join(output, "index.html"), "utf8");
 const stylesheet = shell.match(
@@ -100,6 +100,7 @@ try {
   const { default: App } = await server.ssrLoadModule("/src/App.jsx");
   const { routes, metadata, profile, portfolio } =
     await server.ssrLoadModule("/src/content.js");
+  const { searchData, jsonLd, primary: origin } = await server.ssrLoadModule("/src/search.js");
   const { recommendations } = await server.ssrLoadModule("/src/resume.js");
   const { mediaId, mediaKey } = await server.ssrLoadModule("/src/media.jsx");
   const journal = JSON.parse(await readFile("content/journal.json", "utf8"));
@@ -152,6 +153,7 @@ try {
     })),
   );
   const cards = await generateCards({pages, postsByLanguage, output, server, fontCss, portrait, media, mediaKey});
+  const canonicalUrls = new Set();
   for (const { path, lang, urlPath } of pages) {
     const localPosts = postsByLanguage[lang];
     const { title, description } = metadata(path, localPosts, lang);
@@ -161,6 +163,10 @@ try {
       name: lang === "fa" ? profile.name : profile.englishName,
       article: localPosts.some(p => p.url === path),
     });
+    const search = searchData({
+      path, lang, posts: localPosts, englishPosts: postsByLanguage.en, card: cards[urlPath],
+    });
+    if (search.indexable) canonicalUrls.add(search.canonical);
     const meta = [
       "<title>" + escape(title) + "</title>",
       '<meta name="description" content="' + escape(description) + '">',
@@ -168,7 +174,13 @@ try {
         const attr = key.startsWith("og:") ? "property" : "name";
         return `<meta ${attr}="${key}" content="${escape(value)}">`;
       }),
-      '<link rel="canonical" href="' + escape(url) + '">',
+      '<link rel="canonical" href="' + escape(search.canonical) + '">',
+      '<meta name="robots" content="' + search.robots + '">',
+      ...Object.entries(search.alternates).map(([language, href]) =>
+        `<link rel="alternate" hreflang="${language}" href="${escape(href)}">`
+      ),
+      search.structured ?
+        `<script type="application/ld+json" id="search-data">${jsonLd(search.structured)}</script>` : "",
     ].join("\n");
     const file = join(output, urlPath, path.endsWith("/") ? "index.html" : "");
     if (!file.startsWith(output + "/"))
@@ -199,17 +211,14 @@ try {
         ),
     );
   }
-  const sitemap = pages
-    .filter((p) => p.path !== "/404.html")
-    .map((p) => p.urlPath)
-    .map((p) => "<url><loc>" + escape(new URL(p, origin).href) + "</loc></url>")
-    .join("");
-  await writeFile(
-    join(output, "sitemap.xml"),
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-      sitemap +
-      "</urlset>",
+  const sitemap = Array.from(canonicalUrls, (url) =>
+    "  <url><loc>" + escape(url) + "</loc></url>",
   );
+  await writeFile(join(output, "sitemap.xml"), [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemap, "</urlset>", "",
+  ].join("\n"));
   const entries = posts.map((p) => {
     const url = escape(new URL(p.url, origin).href);
     return (

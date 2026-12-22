@@ -77,14 +77,50 @@ export function metadata(path, posts, lang = "fa") {
   const post = posts.find((p) => p.url === path);
   const excerpt = post?.html
     .replace(/<[^>]*>/g, " ")
-    .replace(/&(?:amp|quot|lt|gt|#39);/g, entity => ({
-      "&amp;": "&", "&quot;": '"', "&lt;": "<", "&gt;": ">", "&#39;": "'",
-    })[entity])
-    .replace(/\s+/g, " ").trim();
-  const bio = lang === "en" ? portfolio.introEn : portfolio.intro;
+    .replace(
+      /&(?:amp|quot|lt|gt|#39);/g,
+      (entity) =>
+        ({
+          "&amp;": "&",
+          "&quot;": '"',
+          "&lt;": "<",
+          "&gt;": ">",
+          "&#39;": "'",
+        })[entity],
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+  const t = (fa, en) => (lang === "fa" ? fa : en);
+  const summaries = {
+    "/": t(portfolio.intro, portfolio.introEn),
+    "/about/": t(
+      "حسین جلیلی، برنامه‌نویس و گیمر، از خودش و نگاهش به زندگی می‌نویسد.",
+      "A personal introduction from Hossein Jalili, a programmer and gamer born in the Persian autumn.",
+    ),
+    "/resume/": t(
+      "رزومهٔ سید حسین جلیلی حسن کیاده، مهندس ارشد نرم‌افزار و مدیر فنی پروژه. سوابق کاری، مهارت‌ها و پروژه‌ها همراه با نسخهٔ PDF.",
+      "Explore Hossein Jalili’s experience in software engineering and technical project management, skills and selected projects. Download the résumé as a PDF.",
+    ),
+    "/projects/": t(
+      "از BPMS پرگار و قفسهٔ هوشمند تا بازی واژه‌باز، با نقش حسین جلیلی در هر پروژه، تصمیم‌های فنی و تصاویر محصول آشنا شوید.",
+      "Explore Hossein Jalili’s work on Pargar BPMS, Smart Shelf and Vajehbaz, with product screenshots, technical decisions and his role on each team.",
+    ),
+    "/posts/": t(
+      "روزمرگی‌های حسین جلیلی، مجموعه‌ای از نوشته‌های شخصی، خاطره‌ها و روایت‌های زندگی روزمره.",
+      "Hossein Jalili’s personal journal, a collection of memories, reflections and stories from everyday life.",
+    ),
+    "/categories/": t(
+      "نوشته‌های حسین جلیلی را بر اساس دسته‌بندی مرور کنید.",
+      "Explore Hossein Jalili’s journal entries by category.",
+    ),
+    "/tags/": t(
+      "نوشته‌های حسین جلیلی را با انتخاب برچسب دلخواه پیدا کنید.",
+      "Browse Hossein Jalili’s journal by tag and find entries on related topics.",
+    ),
+  };
   const description = post
     ? (excerpt || post.title.trim()).slice(0, 220)
-    : ["/", "/resume/", "/about/"].includes(path) ? bio : "";
+    : summaries[path];
   if (lang === "en") {
     const labels = {
       "/": portfolio.titleEn,
@@ -97,9 +133,11 @@ export function metadata(path, posts, lang = "fa") {
     };
     return {
       title:
-        (post?.title.trim() || labels[path] || "Page not found") +
-        " | " +
-        profile.englishName,
+        path === "/"
+          ? profile.englishName + " | " + portfolio.titleEn
+          : (post?.title.trim() || labels[path] || "Page not found") +
+            " | " +
+            profile.englishName,
       description:
         description ||
         "The work, résumé and personal journal of " + profile.englishName + ".",

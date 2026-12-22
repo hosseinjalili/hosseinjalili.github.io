@@ -713,12 +713,6 @@ function Page({ path, posts }) {
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", description);
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute(
-        "href",
-        new URL(localPath(path, lang), "https://hosseinjalili.com").href,
-      );
   }, [path, posts, lang]);
   let page;
   if (post) page = <Article post={post} />;
