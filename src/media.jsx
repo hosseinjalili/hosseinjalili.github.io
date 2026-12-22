@@ -11,28 +11,28 @@ export function mediaKey(source) {
   }
 }
 
-export function MediaImage({ src, ...props }) {
+export function MediaImage({ src, thumbnail = false, ...props }) {
   const media = useContext(Media);
-  const key = mediaKey(src);
+  const asset = media?.[mediaKey(src)];
   return (
     <img
+      width={asset?.width}
+      height={asset?.height}
       {...props}
-      src={media ? media[key] : src}
-      data-site-media={media?.[key] ? mediaId(key) : undefined}
+      src={(thumbnail && asset?.thumbnail) || asset?.src || src}
     />
   );
-}
-
-export function mediaId(key) {
-  return encodeURIComponent(key).replaceAll("'", "%27");
 }
 
 export function useArticleHtml(html) {
   const media = useContext(Media);
   if (!media) return html;
-  return html.replace(/(<img\b[^>]*?)\ssrc="([^"]+)"/gi, (_, tag, source) => {
-    const key = mediaKey(source);
-    if (!media[key]) return tag;
-    return `${tag} src="${media[key]}" data-site-media="${mediaId(key)}"`;
+  return html.replace(/<img\b[^>]*>/gi, (tag) => {
+    const source = tag.match(/\ssrc="([^"]+)"/i)?.[1];
+    const asset = media[mediaKey(source)];
+    if (!asset) return tag;
+    const size = asset.width && asset.height && !/\s(?:width|height)=/i.test(tag)
+      ? ` width="${asset.width}" height="${asset.height}"` : "";
+    return tag.replace(/\ssrc="[^"]+"/i, ` src="${asset.src}"${size}`);
   });
 }

@@ -93,7 +93,7 @@ export function ProjectLink({ project, detail = false }) {
   return (
     <a
       href={href}
-      data-ir-href={import.meta.env.SSR ? mirror : undefined}
+      data-ir-href={mirror}
       className={detail ? "project-link button" : "project-link"}
       target="_blank"
       rel="noopener noreferrer"

@@ -1,3 +1,4 @@
+import { pageMedia } from "./page-media.mjs";
 import { generateCards } from "./share-cards.mjs";
 import { shareTags } from "../src/share.js";
 import { printResume } from "./print-resume.mjs";
@@ -25,7 +26,8 @@ if (!script) throw new Error("The built page is missing its script");
 const stylesheetPath = join(output, stylesheet[1]);
 const css = await readFile(stylesheetPath, "utf8");
 const fontFaces = /@font-face\s*\{[^{}]*\}/g;
-let fontCss = [...css.matchAll(fontFaces)].map(([face]) => face).join("\n");
+const faces = [...css.matchAll(fontFaces)].map(([face]) => face);
+let fontCss = faces.join("\n");
 const fontFiles = [...new Set(
   Array.from(fontCss.matchAll(/\/site-assets\/[\w-]+\.woff2/g), ([file]) => file),
 )];
@@ -33,16 +35,29 @@ const dataUrl = (type, bytes) => `data:${type};base64,${bytes.toString("base64")
 for (const file of fontFiles) {
   fontCss = fontCss.replaceAll(file, dataUrl("font/woff2", await readFile(join(output, file))));
 }
-const layoutCss = css.replace(fontFaces, "");
+// Inline the primary scripts separately so the page can render before
+// both fonts arrive. Load extended Latin only on pages that need it.
+const embeddedFonts = [...fontCss.matchAll(fontFaces)].map(([face]) => face);
+const fontFor = (script) =>
+  embeddedFonts[faces.findIndex(face => face.includes("vazirmatn-" + script + "-wght"))];
+const extended = faces.find(face => face.includes("vazirmatn-latin-ext-"));
+const layoutCss = css.replace(fontFaces, "") + extended;
+const arabic = fontFor("arabic"), latin = fontFor("latin");
+if (!arabic || !latin || !extended) throw Error("Missing Vazirmatn font subsets");
 const scriptPath = join(output, script[1]);
 const javascript = (await readFile(scriptPath, "utf8")).replace(/<\/script/gi, "<\\/script");
 const icon = dataUrl("image/svg+xml", await readFile("public/favicon.svg"));
-const portrait = dataUrl("image/webp", await readFile("public/media/hossein.webp"));
-const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; base-uri 'none'";
+const portraitFile = await readFile("public/media/hossein.webp");
+const portrait = dataUrl("image/webp", portraitFile);
+const hero = dataUrl("image/webp", await sharp(portraitFile)
+  .resize({ width: 848, withoutEnlargement: true })
+  .webp({ quality: 80, effort: 6 })
+  .toBuffer());
+const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'";
 const template = shell
   .replace("<head>", () => `<head>\n    <meta http-equiv="Content-Security-Policy" content="${policy}">`)
   .replace('href="/favicon.svg"', () => `href="${icon}"`)
-  .replace(stylesheet[0], () => `<style>${layoutCss}</style>`)
+  .replace(stylesheet[0], () => `<style>${layoutCss}</style><!--primary-font-->`)
   .replace(script[0], "")
   .replace("</body>", () => "<!--embedded-site-->\n</body>");
 const escape = (value) =>
@@ -98,11 +113,12 @@ async function encodeImage(key) {
 }
 try {
   const { default: App } = await server.ssrLoadModule("/src/App.jsx");
-  const { routes, metadata, profile, portfolio } =
+  const { routes, metadata, profile, portfolio, studyAt } =
     await server.ssrLoadModule("/src/content.js");
   const { searchData, jsonLd, primary: origin } = await server.ssrLoadModule("/src/search.js");
+  const { renderedMonth } = await server.ssrLoadModule("/src/useCurrentMonth.js");
   const { recommendations } = await server.ssrLoadModule("/src/resume.js");
-  const { mediaId, mediaKey } = await server.ssrLoadModule("/src/media.jsx");
+  const { mediaKey } = await server.ssrLoadModule("/src/media.jsx");
   const journal = JSON.parse(await readFile("content/journal.json", "utf8"));
   const renderBody = (body) =>
     sanitize(marked.parse(body), {
@@ -153,6 +169,7 @@ try {
     })),
   );
   const cards = await generateCards({pages, postsByLanguage, output, server, fontCss, portrait, media, mediaKey});
+  const assets = await pageMedia(output, media);
   const canonicalUrls = new Set();
   for (const { path, lang, urlPath } of pages) {
     const localPosts = postsByLanguage[lang];
@@ -190,14 +207,19 @@ try {
     if (!file.startsWith(output + "/"))
       throw new Error("Invalid route: " + path);
     await mkdir(dirname(file), { recursive: true });
-    const content = renderToString(
-      createElement(App, { path, posts: localPosts, lang, media }),
+    const markup = renderToString(
+      createElement(App, { path, posts: localPosts, lang, media: assets }),
     );
-    // Images already present in the prerendered page are reused by React.
-    const otherMedia = Object.fromEntries(Object.entries(media).filter(
-      ([key]) => !content.includes(`data-site-media="${mediaId(key)}"`),
-    ));
-    const siteData = JSON.stringify({ posts: postsByLanguage, media: otherMedia, cards }).replaceAll("<", "\\u003c");
+    // Move React's initial image hints ahead of the stylesheet, only once.
+    const hints = markup.match(/^(?:<link rel="preload" as="image" [^>]+>)+/)?.[0] || "";
+    const content = markup.slice(hints.length);
+    // Project descriptions determine where the comparison/gallery starts.
+    // Set their primary typeface early. Elsewhere stream text immediately.
+    const mainFont = lang === "fa" ? arabic : latin;
+    const secondaryFont = lang === "fa" ? latin : arabic;
+    const earlyFont = !!studyAt(path);
+    const siteData = JSON.stringify({ posts: postsByLanguage, media: assets, cards, urlPath }).replaceAll("<", "\\u003c");
+    const portraitUrl = path === "/" || path === "/about/" ? hero : "/media/hossein.webp";
     await writeFile(
       file,
       template
@@ -205,11 +227,14 @@ try {
           'lang="fa" dir="rtl"',
           lang === "en" ? 'lang="en" dir="ltr"' : 'lang="fa" dir="rtl"',
         )
-        .replace("<!--page-meta-->", "")
+        .replace('<div id="root">', `<div id="root" data-month="${renderedMonth}">`)
+        .replace("<!--page-meta-->", () => hints)
+        .replace("<!--primary-font-->", () => earlyFont ? `<style>${mainFont}</style>` : "")
         .replace(/<meta charset="utf-8"\s*\/?>/i, tag => tag + "\n" + meta)
         .replace("<!--page-content-->", () => `<!--email_off-->${content}<!--/email_off-->`)
         .replace("<!--embedded-site-->", () =>
-          `<style>:root{--portrait:url(${portrait})}\n${fontCss}</style>\n` +
+          (earlyFont ? "" : `<style>${mainFont}</style>`) +
+          `<style>${secondaryFont}</style><style>:root{--portrait:url(${portraitUrl})}</style>\n` +
           `<script type="application/json" id="site-data">${siteData}</script>\n` +
           `<script type="module">${javascript}</script>`,
         ),
@@ -253,7 +278,7 @@ try {
       entries.join("") +
       "</feed>",
   );
-  await Promise.all([stylesheetPath, scriptPath, ...fontFiles.map((file) => join(output, file))].map(unlink));
+  await Promise.all([stylesheetPath, scriptPath, ...fontFiles.filter(file => !extended.includes(file)).map((file) => join(output, file))].map(unlink));
   await mkdir(join(output, "licenses"), { recursive: true });
   await cp("src/assets/LICENSE-Vazirmatn", join(output, "licenses", "Vazirmatn.txt"));
   await printResume({server, output, origin});

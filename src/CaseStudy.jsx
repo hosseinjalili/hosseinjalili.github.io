@@ -50,7 +50,7 @@ function Gallery({ project }) {
       aria-label={t("بزرگ‌نمایی ", "Enlarge ") + caption(pic)}
       onClick={() => enlarge(index)}
     >
-      <img src={pic.image} alt={caption(pic)} />
+      <img fetchPriority={index === 0 ? "high" : "auto"} src={pic.image} alt={caption(pic)} />
     </button>
   );
   const count = new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en");

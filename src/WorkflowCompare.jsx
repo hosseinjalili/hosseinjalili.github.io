@@ -93,8 +93,8 @@ export default function WorkflowCompare() {
             dir="ltr"
             style={{ "--split": split + "%" }}
           >
-            <img src={pair.after} alt={"BPMS · " + name} draggable="false" />
-            <img src={pair.before} alt={"OFM · " + name} draggable="false" />
+            <img decoding="async" fetchPriority="low" loading="lazy" src={pair.after} alt={"BPMS · " + name} draggable="false" />
+            <img decoding="async" fetchPriority="low" loading="lazy" src={pair.before} alt={"OFM · " + name} draggable="false" />
             <div className="pair-line" aria-hidden="true">
               <span>‹ ›</span>
             </div>
@@ -177,6 +177,7 @@ export default function WorkflowCompare() {
           dir="ltr"
         >
           <img
+            loading="lazy"
             src={pair[version]}
             alt={(version === "before" ? "OFM" : "BPMS") + " · " + name}
             onClick={resize}

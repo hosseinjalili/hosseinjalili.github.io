@@ -1,6 +1,6 @@
 import React from "react";
 import { flushSync } from "react-dom";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import { routes, profile, metadata } from "./content";
 import { searchData, updateSearchHead } from "./search";
@@ -10,17 +10,12 @@ import "./style.css";
 import "./home.css";
 import "./portfolio.css";
 
-const root = createRoot(document.getElementById("root"));
+const container = document.getElementById("root");
+let root;
 const embedded = document.getElementById("site-data");
 const site = embedded && JSON.parse(embedded.textContent);
 const media = site?.media ?? null;
 const recordsByLanguage = new Map(Object.entries(site?.posts ?? {}));
-if (media) {
-  for (const image of document.querySelectorAll("img[data-site-media]")) {
-    media[decodeURIComponent(image.dataset.siteMedia)] =
-      image.getAttribute("src");
-  }
-}
 if (import.meta.env.DEV) {
   document.documentElement.style.setProperty(
     "--portrait",
@@ -78,6 +73,14 @@ function render(page = readPage(new URL(location.href))) {
   document.documentElement.lang = page.lang;
   document.documentElement.dir = page.lang === "en" ? "ltr" : "rtl";
   const path = localPath(page.path, page.lang);
+  const tree = <App {...page} media={media} />;
+  // Reuse the server markup on a direct visit. Legacy article query URLs
+  // and error routes can represent different content than the served page.
+  if (!root && site?.urlPath === path) {
+    root = hydrateRoot(container, tree);
+    return;
+  }
+  root ??= createRoot(container);
   const card = site?.cards?.[path];
   if (site?.cards) {
     const route = card ? page.path : "/404.html";
@@ -112,7 +115,7 @@ function render(page = readPage(new URL(location.href))) {
         ?.setAttribute("content", content);
     }
   }
-  root.render(<App {...page} media={media} />);
+  root.render(tree);
 }
 
 render();

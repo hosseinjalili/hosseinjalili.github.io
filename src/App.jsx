@@ -106,15 +106,16 @@ function Header({ path, posts }) {
     </header>
   );
 }
-function Art({ slug, cover, featured = false }) {
+function Art({ slug, cover, featured = false, priority = featured }) {
   if (cover) {
     return (
       <div className="art art-cover">
         <MediaImage
           src={cover}
           alt=""
-          loading="eager"
-          fetchPriority={featured ? undefined : "low"}
+          thumbnail={!featured}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "low"}
           decoding="async"
         />
       </div>
@@ -134,13 +135,13 @@ function Art({ slug, cover, featured = false }) {
     </div>
   );
 }
-function Cards({ items }) {
+function Cards({ items, aboveFold = false }) {
   const { lang, t } = useLanguage();
   return (
     <div className="cards">
-      {items.map((p) => (
+      {items.map((p, index) => (
         <Link className="card" key={p.url} href={p.url}>
-          <Art slug={p.slug} cover={p.cover} />
+          <Art slug={p.slug} cover={p.cover} priority={aboveFold && index === 0} />
           <time dateTime={p.date}>{formatDate(p.date, lang)}</time>
           <div className="card-title">
             <h3 lang={p.language} dir="auto">
@@ -363,7 +364,7 @@ function Archive({ path, posts }) {
           </section>
         ))
       ) : (
-        <Cards items={items} />
+        <Cards items={items} aboveFold />
       )}
     </section>
   );
