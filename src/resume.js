@@ -26,8 +26,8 @@ export const employers = [
         start: "2018-04",
         end: "2019-04",
         note: [
-          "توسعهٔ رابط و تجربهٔ کاربری در پروژهٔ ارزیابی فیوسافت و توانیر.",
-          "UI/UX development on the FuSoft–Tavanir assessment project.",
+          "طراحی و پیاده‌سازی رابط کاربری کلینیک مدیریت رویای سبز برای توانیر.",
+          "I designed and built the user interface for Royaye Sabz Management Clinic for use at Tavanir.",
         ],
       },
       {

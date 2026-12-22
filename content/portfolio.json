@@ -114,15 +114,15 @@
     },
     {
       "id": "1545edb7-3e57-41a1-a0d2-f0b6b1a18495",
-      "title": "کلینیک مدیریت توانیر",
-      "titleEn": "Tavanir Management Clinic",
+      "title": "کلینیک مدیریت رویای سبز",
+      "titleEn": "Royaye Sabz Management Clinic",
       "role": "طراحی تجربهٔ کاربری و توسعهٔ فرانت‌اند",
       "roleEn": "UI/UX design and frontend development",
       "description": "طراحی رابط و تجربهٔ کاربری و پیاده‌سازی کامل فرانت‌اند سامانهٔ ارزیابی کارکنان را انجام دادم.",
       "descriptionEn": "I designed the user experience and implemented the complete frontend for the employee assessment system.",
       "slug": "assessment",
-      "summary": "در کلینیک مدیریت توانیر، ارزیاب‌ها مشاهداتشان را ثبت می‌کنند و مدیران نتیجه را برای هر فرد یا در مقایسه با یک گروه می‌بینند.",
-      "summaryEn": "At Tavanir’s assessment center, assessors record observations and managers review individual results or compare a group.",
+      "summary": "ارزیاب‌ها مشاهداتشان را در سامانه ثبت می‌کنند و مدیران می‌توانند نتایج هر فرد را جداگانه ببینند یا با نتایج یک گروه مقایسه کنند.",
+      "summaryEn": "Assessors record their observations in the system. Managers can review each person’s results individually or compare them with those of a group.",
       "story": [
         {
           "title": "هر نقش، یک کار متفاوت",
