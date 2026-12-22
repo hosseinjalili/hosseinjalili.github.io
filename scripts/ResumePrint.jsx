@@ -89,7 +89,10 @@ export default function ResumePrint({ lang, origin }) {
                     <strong>
                       {t(...c.overviewTitle)} · {t(...c.focus)}
                     </strong>
-                    {dates({})}
+                    <span className="dates">
+                      {t(...c.currentAssignment.startYear)}{" "}
+                      {t("تا اکنون", "– Present")}
+                    </span>
                   </div>
                   <p>{t(...c.overview)}</p>
                 </div>

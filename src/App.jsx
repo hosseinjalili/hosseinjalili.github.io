@@ -455,8 +455,7 @@ function Resume() {
           >
             <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
           </svg>
-          {t("دانلود رزومهٔ فارسی", "Download English résumé")}{" "}
-          <span>PDF</span>
+          {t("دانلود رزومهٔ فارسی", "Download English résumé")} <span>PDF</span>
         </a>
         <a
           className="textlink"
@@ -511,7 +510,10 @@ function Resume() {
                 {company.currentAssignment && (
                   <li>
                     <h3>{t(...company.overviewTitle)}</h3>
-                    <p className="resume-dates">{t("اکنون", "Present")}</p>
+                    <p className="resume-dates">
+                      {t(...company.currentAssignment.startYear)}{" "}
+                      {t("تا اکنون", "– Present")}
+                    </p>
                     <p>{t(...company.overview)}</p>
                   </li>
                 )}

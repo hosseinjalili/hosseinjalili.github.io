@@ -72,7 +72,8 @@ export const employers = [
     name: ["شرکت برید سامانه نوین", "Baridsoft"],
     shortName: "برید سامانه",
     focus: ["پروژه‌های OFM و BPMS پرگار", "Pargar OFM and BPMS"],
-    currentAssignment: true,
+    // The start is known only to the Persian year. Do not invent a month.
+    currentAssignment: { startYear: ["۱۳۹۷", "2018/19"] },
     overviewTitle: [
       "مدیر پروژه و توسعه‌دهندهٔ نرم‌افزار",
       "Project Manager & Software Developer",
