@@ -8,12 +8,74 @@
       "id": "7ff71280-2983-4a69-b290-540cf1c59b9d",
       "title": "BPMS پرگار",
       "titleEn": "Pargar BPMS",
-      "role": "مدیریت فنی پروژه و توسعهٔ نرم‌افزار",
-      "roleEn": "Technical project management and development",
-      "description": "رابط کاربری OFM را با حفظ بک‌اند موجود برای BPMS بازطراحی و پیاده‌سازی کردم. برای طراحی فرم‌ها از Form.io و برای مدل‌سازی گردش کار از bpmn.io استفاده کردیم. در کنار برنامه‌نویسی، مدیریت تیم و تصمیم‌گیری‌های معماری را با هماهنگی مدیر تولید پیش می‌برم.",
-      "descriptionEn": "I rebuilt the OFM interface for BPMS while keeping the existing backend. We use Form.io for form design and bpmn.io for workflow modeling. I also lead the team and make architecture decisions in consultation with the production manager.",
+      "role": "مدیر پروژه و برنامه‌نویس",
+      "roleEn": "Project manager & software developer",
+      "description": "در برید سامانه نوین، رابط کاربری OFM را برای BPMS بازطراحی و پیاده‌سازی کردم. در کنار برنامه‌نویسی، مدیریت پروژه و هدایت تیم را بر عهده دارم و با هماهنگی مدیر تولید دربارهٔ معماری تصمیم می‌گیرم.",
+      "descriptionEn": "At Baridsoft, I redesigned and rebuilt the OFM interface for BPMS. Alongside writing code, I manage the project, lead the team and make architectural decisions with the production manager.",
       "featured": true,
-      "illustration": "bpms"
+      "illustration": "bpms",
+      "slug": "pargar-bpms",
+      "summary": "در مهاجرت از OFM به BPMS، فرم‌ساز و طراح گردش کار پرگار را با حفظ بک‌اند اصلی بازطراحی کردیم. چالش این بود که انتخاب یک گزینه در فرم قدیمی، در رابط جدید هم همان معنا را برای گردش کار داشته باشد.",
+      "summaryEn": "We redesigned Pargar’s form builder and workflow designer as we moved from OFM to BPMS, keeping the core backend in place. A choice on an existing form still had to mean the same thing to the workflow.",
+      "stack": [
+        "Angular",
+        "TypeScript",
+        "Form.io",
+        "bpmn.io",
+        "RxJS"
+      ],
+      "story": [
+        {
+          "title": "از یک انتخاب تا دو مسیر",
+          "titleEn": "One choice, two paths",
+          "body": "در فرم نمونه، کاربر یکی از دو گزینه را انتخاب می‌کند. آنچه می‌بیند برچسب گزینه است، اما شرط مسیر به مقدار ذخیره‌شدهٔ آن ارجاع می‌دهد. اگر رابط جدید به‌جای مقدار، متن برچسب را ذخیره کند، فرم ظاهراً درست است ولی ممکن است درخواست مسیر دیگری را طی کند.",
+          "bodyEn": "In the sample form, a user picks one of two options. They see a label, but the routing rule checks its stored value. If the new interface were to save the label instead, the form could look right while sending the request down a different path."
+        },
+        {
+          "title": "فرم‌های قبلی در رابط جدید",
+          "titleEn": "Bringing existing forms into Angular",
+          "body": "در گذار از AngularJS به Angular و TypeScript، طراحی فرم، نمایش کنترل‌ها و ارزیابی قواعد را از هم جدا کردیم. لایهٔ سازگاری، تعریف‌های قبلی و مقادیر فیلدها را برای نمایش آماده می‌کند. در فرم‌ساز مبتنی بر Form.io، طراح پیش‌نمایش هر فیلد را کنار تنظیماتش می‌بیند و می‌تواند فیلدهای هم‌نام را از روی کلیدشان تشخیص دهد.",
+          "bodyEn": "In the move from AngularJS to Angular and TypeScript, we separated form design, rendering and rule evaluation. A compatibility layer prepares existing definitions and field values for display. In the Form.io builder, designers can preview a field alongside its settings and use its key to tell fields with identical labels apart."
+        },
+        {
+          "title": "تنظیمات در کنار نمودار",
+          "titleEn": "Editing a workflow in context",
+          "body": "در طراح گردش کار مبتنی بر bpmn.io، محتوای پنل کناری با انتخاب طراح عوض می‌شود. با انتخاب یک فعالیت می‌توان تأییدکننده و یادآوری را دید. با انتخاب خط خروجی، شرط عبور و وضعیت فرم در همان پنل دیده می‌شود. در نمونهٔ دوگزینه‌ای، همین‌جا می‌توان مقدار گزینه را در شرط مسیر پیدا کرد.",
+          "bodyEn": "In the bpmn.io workflow designer, the properties panel follows the selection. A task shows its approver and reminder settings. Selecting an outgoing arrow reveals the transition condition and form status. In the two-option example, this is where the designer can trace the routing rule back to the stored value."
+        }
+      ],
+      "gallery": [
+        {
+          "image": "/media/projects/pargar-branch-after.webp",
+          "caption": "پس از بررسی، مسیر شرطی و مسیر پیش‌فرض",
+          "captionEn": "Conditional and default paths after review"
+        },
+        {
+          "image": "/media/projects/pargar-design-after.webp",
+          "caption": "چیدمان یک فرم چندستونی با پیوست و امضا",
+          "captionEn": "A multi-column form with an attachment and a signature"
+        },
+        {
+          "image": "/media/projects/pargar-columns.webp",
+          "caption": "پیش‌نمایش دو ستون هنگام تنظیم چیدمان",
+          "captionEn": "Previewing two columns while editing the layout"
+        },
+        {
+          "image": "/media/projects/pargar-grid.webp",
+          "caption": "تنظیم ردیف‌های تکرارشوندهٔ جدول",
+          "captionEn": "Configuring repeating rows in a table"
+        },
+        {
+          "image": "/media/projects/pargar-signature.webp",
+          "caption": "تنظیمات امضا در کنار پیش‌نمایش کنترل",
+          "captionEn": "Signature settings alongside the field preview"
+        },
+        {
+          "image": "/media/projects/pargar-task-after.webp",
+          "caption": "تنظیمات فعالیت انتخاب‌شده در نمودار",
+          "captionEn": "Properties of the selected workflow task"
+        }
+      ]
     },
     {
       "id": "ef2fa6b4-a993-46c3-ac6e-dcb0d95d35f9",
