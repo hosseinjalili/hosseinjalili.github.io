@@ -1,0 +1,202 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #282421;
+  --accent: #872d2c;
+  --muted: #665b50;
+  --line: #d6c9b9;
+  --scale: 1;
+}
+body {
+  margin: 0;
+  font-family: "Vazirmatn", sans-serif;
+  color: var(--ink);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm;
+  height: 296.7mm;
+  padding: 14mm 16mm 10mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 2mm solid var(--accent);
+  font-size: calc(10.4pt * var(--scale));
+  line-height: 1.59;
+}
+.sheet + .sheet {
+  break-before: page;
+}
+:lang(fa) .sheet {
+  font-size: calc(11pt * var(--scale));
+  line-height: 1.68;
+}
+.page-content {
+  flex: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+header,
+nav,
+.line,
+footer,
+.section-title,
+.languages {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+}
+header {
+  align-items: center;
+}
+h1 {
+  font-size: 2.22em;
+  line-height: 1.32;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+}
+header strong {
+  font-size: 1.2em;
+  font-weight: 620;
+  color: var(--accent);
+}
+.monogram {
+  font-size: 3em;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.09em;
+}
+.monogram span {
+  color: var(--accent);
+}
+nav {
+  padding: 0.7em 0;
+  margin: 1em 0 0.8em;
+  border-block: 1px solid var(--line);
+  font-size: 0.9em;
+  color: var(--accent);
+  font-weight: 560;
+}
+.intro {
+  font-size: 1.06em;
+  line-height: 1.7;
+}
+.section-title {
+  align-items: center;
+  margin: 1.25em 0 0.6em;
+  color: var(--accent);
+}
+h2 {
+  font-size: 1.32em;
+  font-weight: 800;
+}
+.section-title i {
+  flex: auto;
+  height: 1px;
+  background: var(--line);
+}
+.section-title a {
+  font-size: 0.89em;
+  font-weight: 600;
+}
+article + article {
+  margin-top: 0.85em;
+  padding-top: 0.85em;
+  border-top: 1px solid #e9dfd4;
+}
+h3 {
+  font-size: 1.16em;
+  line-height: 1.5;
+}
+.alias {
+  font-size: 0.82em;
+  font-weight: 500;
+  color: var(--muted);
+  margin-inline: 0.65em;
+}
+.position {
+  margin-top: 0.36em;
+}
+.line strong {
+  font-weight: 650;
+}
+.dates,
+.scope {
+  font-size: 0.9em;
+  color: var(--muted);
+}
+.dates {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+article p,
+.degree p {
+  color: #4a423b;
+  margin-top: 0.12em;
+  text-wrap: pretty;
+}
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38em 1.3em;
+  font-weight: 550;
+}
+.skills bdi {
+  white-space: nowrap;
+}
+footer {
+  color: var(--muted);
+  font-size: 0.88em;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75em;
+  font-weight: 550;
+  flex: none;
+}
+.running strong {
+  color: var(--ink);
+  font-size: 1.3em;
+}
+.running .monogram {
+  font-size: 2em;
+}
+.project h3 a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+}
+.project p {
+  margin-top: 0.44em;
+}
+.scope {
+  text-align: end;
+  font-weight: 520;
+  max-width: 54%;
+}
+.stack {
+  color: var(--accent);
+  font-size: 0.89em;
+  font-weight: 580;
+  margin-top: 0.32em;
+}
+.degree + .degree {
+  margin-top: 0.75em;
+}
+.languages {
+  justify-content: start;
+  gap: 2.4em;
+}

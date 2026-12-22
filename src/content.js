@@ -48,6 +48,9 @@ const pages = {
 export const studies = portfolio.projects.filter(
   (p) => p.slug && p.summary && p.story?.length,
 );
+export const resumeProjects = studies.filter(
+  (p) => p.featured || p.isGame || p.slug === "assessment",
+);
 export const projectPath = (project) => "/projects/" + project.slug + "/";
 const studyRoutes = new Map(
   studies.map((project) => [projectPath(project), project]),

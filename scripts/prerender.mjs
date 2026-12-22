@@ -1,3 +1,4 @@
+import { printResume } from "./print-resume.mjs";
 import { access, readFile, writeFile, mkdir, cp, unlink } from "node:fs/promises";
 import { join, dirname, extname, posix, resolve } from "node:path";
 import { createServer } from "vite";
@@ -232,6 +233,7 @@ try {
   await Promise.all([stylesheetPath, scriptPath, ...fontFiles.map((file) => join(output, file))].map(unlink));
   await mkdir(join(output, "licenses"), { recursive: true });
   await cp("src/assets/LICENSE-Vazirmatn", join(output, "licenses", "Vazirmatn.txt"));
+  await printResume({server, output, origin});
 } finally {
   await server.close();
 }

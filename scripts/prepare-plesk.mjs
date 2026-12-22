@@ -2,6 +2,8 @@
 import { readFile, writeFile, mkdir, readdir, copyFile, access } from "node:fs/promises";
 import { join, resolve, dirname } from "node:path";
 import assert from "node:assert/strict";
+import { createServer } from "vite";
+import { printResume } from "./print-resume.mjs";
 
 const site = "https://hosseinjalili.ir";
 const primary = "https://hosseinjalili.com";
@@ -59,6 +61,16 @@ async function walk(dir = "") {
   }
 }
 await walk();
+// Regenerate the two documents with local .ir links, leaving the .com build intact.
+const server = await createServer({
+  server: { middlewareMode: true, hmr: false, watch: null },
+  appType: "custom",
+});
+try {
+  await printResume({ server, output: target, origin: site });
+} finally {
+  await server.close();
+}
 for (const path of ["index.html", "en/index.html", "posts/index.html", "feed.xml", "write/index.html", "media/hossein.webp", "sitemap.xml"]) {
   assert(files.has(path), "Missing file: " + path);
 }

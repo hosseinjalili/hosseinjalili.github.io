@@ -1,3 +1,15 @@
+export const resumePath = (lang) =>
+  `/resume/Hossein-Jalili-${lang.toUpperCase()}.pdf`;
+
+export const focusAreas = ["AI", ".NET", "Angular", "React"];
+export const languages = [
+  [
+    "فارسی · زبان مادری یا تسلط دوزبانه",
+    "Persian · Native or bilingual proficiency",
+  ],
+  ["انگلیسی · مهارت کاری محدود", "English · Limited working proficiency"],
+];
+
 export const employers = [
   {
     name: ["رویای سبز نرم‌افزارهای آینده", "FuSoft"],
@@ -60,6 +72,7 @@ export const employers = [
     name: ["شرکت برید سامانه نوین", "Baridsoft"],
     shortName: "برید سامانه",
     focus: ["پروژه‌های OFM و BPMS پرگار", "Pargar OFM and BPMS"],
+    currentAssignment: true,
     overviewTitle: [
       "مدیر پروژه و توسعه‌دهندهٔ نرم‌افزار",
       "Project Manager & Software Developer",

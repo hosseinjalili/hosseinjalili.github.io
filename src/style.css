@@ -918,3 +918,24 @@ footer a:hover,
     break-after: avoid;
   }
 }
+
+.resume-actions .button {
+  gap: 9px;
+}
+.resume-actions .button span {
+  padding-inline-start: 9px;
+  border-inline-start: 1px solid #ffffff70;
+  font-size: 13px;
+}
+@media screen and (max-width: 610px) {
+  .resume-actions {
+    gap: 6px 18px;
+    justify-content: space-between;
+  }
+  .resume-actions .button {
+    width: 100%;
+  }
+  .resume-actions .textlink {
+    font-size: 14px;
+  }
+}

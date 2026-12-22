@@ -1,7 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { studyAt, profile, portfolio, formatDate, metadata } from "./content";
+import {
+  studyAt,
+  profile,
+  portfolio,
+  formatDate,
+  metadata,
+  projectPath,
+  resumeProjects,
+} from "./content";
 import {
   employers,
+  resumePath,
+  focusAreas,
+  languages,
   education,
   recommendations,
   topSkills,
@@ -424,20 +435,43 @@ function Resume() {
       </h1>
       <p className="lead">{t(profile.name, profile.englishName)}</p>
       <p>
-        {t(
-          "توسعه‌دهندهٔ ارشد فول‌استک · ایران",
-          "Senior Full Stack Developer · Iran",
-        )}
+        {t(portfolio.title, portfolio.titleEn)} · {t("ایران", "Iran")}
       </p>
-      <p dir="ltr" className="resume-focus">
-        AI · .NET · Angular · React
+      <p className="resume-focus">
+        <bdi dir="ltr">{focusAreas.join(" · ")}</bdi>
       </p>
-      <div className="actions">
-        <Link className="button" href={profile.linkedin}>
+      <div className="actions resume-actions">
+        <a className="button" href={resumePath(lang)} download>
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          {t("دانلود رزومهٔ فارسی", "Download English résumé")}{" "}
+          <span>PDF</span>
+        </a>
+        <a
+          className="textlink"
+          href={resumePath(t("en", "fa"))}
+          download
+          lang={t("en", "fa")}
+          dir={t("ltr", "rtl")}
+        >
+          {t("English PDF", "دانلود نسخهٔ فارسی")}
+        </a>
+        <Link className="textlink" href={profile.linkedin}>
           {t("پروفایل لینکدین", "LinkedIn profile")} {arrow}
         </Link>
         <button className="textlink" onClick={() => window.print()}>
-          {t("چاپ یا ذخیرهٔ PDF", "Print or save PDF")}
+          {t("چاپ", "Print")}
         </button>
       </div>
       <dl className="resume-list">
@@ -463,15 +497,24 @@ function Resume() {
                       </>
                     )}
                   </h2>
-                  <p className="resume-dates">
-                    {workDuration(company.positions, lang, today)}
-                  </p>
+                  {!company.currentAssignment && (
+                    <p className="resume-dates">
+                      {workDuration(company.positions, lang, today)}
+                    </p>
+                  )}
                 </div>
                 <a href={company.website} className="textlink employer-site">
                   {t("وب‌سایت شرکت", "Company website")} {arrow}
                 </a>
               </header>
               <ul className="positions">
+                {company.currentAssignment && (
+                  <li>
+                    <h3>{t(...company.overviewTitle)}</h3>
+                    <p className="resume-dates">{t("اکنون", "Present")}</p>
+                    <p>{t(...company.overview)}</p>
+                  </li>
+                )}
                 {company.positions.map((role) => (
                   <li key={role.title[1]}>
                     <h3>{t(...role.title)}</h3>
@@ -505,32 +548,30 @@ function Resume() {
             </section>
           ))}
         </dd>
-        <dt>{t("پروژه", "Project")}</dt>
-        <dd>
-          <strong>
-            {t(
-              "سامانهٔ مدیریت فرایندهای کسب‌وکار",
-              "Business process management system",
-            )}
-          </strong>
-          <Link href={profile.github} className="textlink">
-            {t("معرفی پروژه در گیت‌هاب", "Project note on GitHub")} {arrow}
-          </Link>
+        <dt>{t("پروژه‌های منتخب", "Selected projects")}</dt>
+        <dd className="resume-entries">
+          {resumeProjects.map((project) => (
+            <section key={project.id}>
+              <h3>{t(project.title, project.titleEn)}</h3>
+              <p>{t(project.description, project.descriptionEn)}</p>
+              <Link
+                href={projectPath(project)}
+                className="textlink"
+                aria-label={t(
+                  "مشاهدهٔ " + project.title,
+                  "View " + project.titleEn,
+                )}
+              >
+                {t("مشاهدهٔ پروژه", "View project")} {arrow}
+              </Link>
+            </section>
+          ))}
         </dd>
         <dt>{t("زبان‌ها", "Languages")}</dt>
         <dd>
-          <p>
-            {t(
-              "فارسی · زبان مادری یا تسلط دوزبانه",
-              "Persian · Native or bilingual proficiency",
-            )}
-          </p>
-          <p>
-            {t(
-              "انگلیسی · مهارت کاری محدود",
-              "English · Limited working proficiency",
-            )}
-          </p>
+          {languages.map((entry) => (
+            <p key={entry[1]}>{t(...entry)}</p>
+          ))}
         </dd>
         <dt>{t("نوشته‌های فنی", "Technical writing")}</dt>
         <dd>
