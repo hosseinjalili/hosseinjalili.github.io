@@ -167,7 +167,11 @@ try {
       path, lang, posts: localPosts, englishPosts: postsByLanguage.en, card: cards[urlPath],
     });
     if (search.indexable) canonicalUrls.add(search.canonical);
+    // Search Console verification applies only to the public root of this host.
     const meta = [
+      ...(urlPath === "/" ? [
+        '<meta name="google-site-verification" content="I38d412yFUIwHB9pInVo6m4EXMmCmlHymfk6VsYTJWw">',
+      ] : []),
       "<title>" + escape(title) + "</title>",
       '<meta name="description" content="' + escape(description) + '">',
       ...Object.entries(tags).map(([key, value]) => {

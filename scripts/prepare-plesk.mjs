@@ -34,11 +34,16 @@ async function add(path) {
       }
     }
     // Keep the existing .com canonical, including React's navigation metadata.
-    const page = raw
+    let page = raw
       // Use the same destination as the client before JavaScript runs.
       .replace(/ href="[^"]*" data-ir-href="(https:\/\/[^"]+)"/g, ' href="$1"')
       .replace('href="' + primary + '/feed.xml"', 'href="' + site + '/feed.xml"')
       .replace(/(<meta (?:property="og:(?:url|image)"|name="twitter:image") content=")https:\/\/hosseinjalili\.com\//g, "$1" + site + "/");
+    if (path === "index.html") {
+      const tag = '<meta name="google-site-verification" content="fuXuT7wpn0NjeRrINWJ7tjDTkavoCQTToOwxK-h2_SA">';
+      page = page.replace(/<meta name="google-site-verification" content="[^"]+">/, tag);
+      assert(page.includes(tag), "Missing verification tag for .ir");
+    }
     assert(page.includes('rel="canonical" href="' + primary + '/'));
     assert(page.includes('href="' + site + '/feed.xml"'));
     await writeFile(dest, page);
