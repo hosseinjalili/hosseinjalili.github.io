@@ -1,0 +1,66 @@
+[
+  {
+    "before": "/media/projects/pargar-branch-before.webp",
+    "after": "/media/projects/pargar-branch-after.webp",
+    "title": "نمودار گردش",
+    "titleEn": "Workflow",
+    "note": "بعد از مرحلهٔ بررسی، یک مسیر شرط دارد و دیگری مسیر پیش‌فرض است. هر دو را در دو نسخه دنبال کنید.",
+    "noteEn": "After review, one branch has a condition and the other is the default. Trace both branches in each version."
+  },
+  {
+    "before": "/media/projects/pargar-radio-before.webp",
+    "after": "/media/projects/pargar-radio-after.webp",
+    "title": "گزینه‌های فرم",
+    "titleEn": "Form options",
+    "note": "برچسب و مقدار هر گزینه در دو ستون جدا هستند. در BPMS پیش‌نمایش فارسی کنار همین جدول قرار دارد.",
+    "noteEn": "Each option has a label and a value. In BPMS, a Persian preview sits beside the table."
+  },
+  {
+    "before": "/media/projects/pargar-branchprop-before.webp",
+    "after": "/media/projects/pargar-branchprop-after.webp",
+    "title": "شرط مسیر",
+    "titleEn": "Routing rule",
+    "note": "به خط خروجی انتخاب‌شده و پنل سمت راست نگاه کنید. شرط این مسیر به مقدار یکی از دو گزینهٔ فرم ارجاع می‌دهد.",
+    "noteEn": "Look at the selected arrow and the panel on the right. The condition refers to the stored value of one of the two options."
+  },
+  {
+    "before": "/media/projects/pargar-design-before.webp",
+    "after": "/media/projects/pargar-design-after.webp",
+    "title": "طراحی فرم",
+    "titleEn": "Form builder",
+    "note": "در این نمونهٔ دوم، ستون‌ها، پیوست و امضا در یک فرم قرار دارند. در BPMS نوع و کلید کنترل کنار عنوان آن دیده می‌شوند.",
+    "noteEn": "This second example combines columns, an attachment and a signature. BPMS shows each field’s type and key alongside its label."
+  },
+  {
+    "before": "/media/projects/pargar-field-before.webp",
+    "after": "/media/projects/pargar-field-after.webp",
+    "title": "مشخصات فیلد",
+    "titleEn": "Field settings",
+    "note": "تنظیمات فیلد متنی را مقایسه کنید. در پنجرهٔ جدید عنوان فارسی و اصطلاح انگلیسی هر تنظیم کنار هم آمده‌اند.",
+    "noteEn": "Compare the text field settings. The new panel pairs Persian labels with their English terms."
+  },
+  {
+    "before": "/media/projects/pargar-cond-before.webp",
+    "after": "/media/projects/pargar-cond-after.webp",
+    "title": "شرط نمایش",
+    "titleEn": "Field conditions",
+    "note": "در BPMS، شرط نمایش فیلد از شرط غیرفعال شدن آن جداست. فیلد غیرفعال همچنان در فرم دیده می‌شود.",
+    "noteEn": "BPMS separates visibility rules from rules that disable a field. A disabled field remains visible."
+  },
+  {
+    "before": "/media/projects/pargar-valid-before.webp",
+    "after": "/media/projects/pargar-valid-after.webp",
+    "title": "اعتبارسنجی",
+    "titleEn": "Validation",
+    "note": "در تنظیمات فیلد متنی، محدودیت طول و الگوی مجاز را کنار پیش‌نمایش ورودی ببینید.",
+    "noteEn": "Compare how length limits and input patterns are presented alongside the text field preview."
+  },
+  {
+    "before": "/media/projects/pargar-task-before.webp",
+    "after": "/media/projects/pargar-task-after.webp",
+    "title": "تنظیم فعالیت",
+    "titleEn": "Task settings",
+    "note": "با انتخاب مستطیل فعالیت، تنظیمات تأییدکننده و یادآوری در کنار نمودار ظاهر می‌شوند.",
+    "noteEn": "Selecting a task on the canvas reveals its approver and reminder settings beside the diagram."
+  }
+]

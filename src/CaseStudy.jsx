@@ -3,6 +3,7 @@ import { useLanguage, Link } from "./locale";
 import { studies, projectPath } from "./content";
 import { ProjectLink, httpsUrl } from "./Portfolio";
 import "./cases.css";
+import WorkflowCompare from "./WorkflowCompare";
 
 function Gallery({ project }) {
   const { lang, t } = useLanguage();
@@ -155,9 +156,30 @@ export default function CaseStudy({ project: p }) {
             </ul>
           )}
           <ProjectLink project={p} detail />
+          {p.slug === "pargar-bpms" && (
+            <button
+              className="case-jump"
+              onClick={() => {
+                const target = document.querySelector(".pair-header h2");
+                target.focus({ preventScroll: true });
+                target
+                  .closest("section")
+                  .scrollIntoView({
+                    behavior: matchMedia("(prefers-reduced-motion: reduce)")
+                      .matches
+                      ? "instant"
+                      : "smooth",
+                  });
+              }}
+            >
+              {t("مقایسهٔ دو نسخه", "Compare versions")}{" "}
+              <span aria-hidden="true">↓</span>
+            </button>
+          )}
         </div>
         {p.gallery?.length > 0 && <Gallery project={p} />}
       </header>
+      {p.slug === "pargar-bpms" && <WorkflowCompare />}
       <div className="case-main">
         <aside>
           <h2>{t("نقش من", "My role")}</h2>
