@@ -17,8 +17,7 @@
   gap: 10px;
 }
 .case-back span,
-.case-next strong span,
-.case-pager button {
+.case-next strong span {
   font: 24px sans-serif;
 }
 .case-back:hover,
@@ -209,10 +208,17 @@
   align-items: center;
   white-space: nowrap;
 }
+.case-pager > span {
+  line-height: 1;
+  /* Center Vazirmatn digits optically within the control row. */
+  transform: translateY(0.12em);
+  font-variant-numeric: tabular-nums;
+}
 .case-pager button {
+  padding: 0;
   display: grid;
   place-items: center;
-  min-width: 40px;
+  width: 40px;
   height: 40px;
   border: 1px solid var(--line);
   border-radius: 50%;
@@ -360,7 +366,7 @@
     gap: 4px;
   }
   .case-pager button {
-    min-width: 36px;
+    width: 36px;
     height: 36px;
   }
   .expand-mark {

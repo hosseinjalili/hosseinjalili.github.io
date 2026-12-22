@@ -5,6 +5,24 @@ import { ProjectLink, httpsUrl } from "./Portfolio";
 import "./cases.css";
 import WorkflowCompare from "./WorkflowCompare";
 
+function GalleryArrow({ right }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={right ? "M3 10h14m-5-5 5 5-5 5" : "M17 10H3m5-5-5 5 5 5"} />
+    </svg>
+  );
+}
+
 function Gallery({ project }) {
   const { lang, t } = useLanguage();
   const pictures = project.gallery;
@@ -39,13 +57,13 @@ function Gallery({ project }) {
   const controls = many && (
     <div className="case-pager">
       <button onClick={() => step(-1)} aria-label={previous}>
-        {t("→", "←")}
+        <GalleryArrow right={lang === "fa"} />
       </button>
       <span>
         {count.format(position + 1)} / {count.format(pictures.length)}
       </span>
       <button onClick={() => step(1)} aria-label={next}>
-        {t("←", "→")}
+        <GalleryArrow right={lang === "en"} />
       </button>
     </div>
   );
