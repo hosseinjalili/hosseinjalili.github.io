@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, cp, unlink } from "node:fs/promises";
+import { access, readFile, writeFile, mkdir, cp, unlink } from "node:fs/promises";
 import { join, dirname, extname, posix, resolve } from "node:path";
 import { createServer } from "vite";
 import { marked } from "marked";
@@ -35,7 +35,7 @@ const scriptPath = join(output, script[1]);
 const javascript = (await readFile(scriptPath, "utf8")).replace(/<\/script/gi, "<\\/script");
 const icon = dataUrl("image/svg+xml", await readFile("public/favicon.svg"));
 const portrait = dataUrl("image/webp", await readFile("public/media/hossein.webp"));
-const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'";
+const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; base-uri 'none'";
 const template = shell
   .replace("<head>", () => `<head>\n    <meta http-equiv="Content-Security-Policy" content="${policy}">`)
   .replace('href="/favicon.svg"', () => `href="${icon}"`)
@@ -110,6 +110,19 @@ try {
     });
   const posts = articleRecords(journal, renderBody);
   const postsByLanguage = { fa: posts, en: articleRecords(journal, renderBody, "en") };
+  const slugs = new Set();
+  for (const p of portfolio.projects) {
+    if (!p.slug) continue;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug) || slugs.has(p.slug) || !p.summary || !p.summaryEn || !p.story?.length)
+      throw new Error("Invalid or incomplete case study: " + p.titleEn);
+    slugs.add(p.slug);
+    for (const item of p.gallery ?? []) {
+      const key = mediaKey(item.image);
+      if (!key || !/^\/media\/(projects|uploads)\/[^/]+$/.test(key) || !imageTypes[extname(key).toLowerCase()])
+        throw new Error("Invalid project image: " + item.image);
+      await access(key.startsWith("/media/projects/") ? "public"+key : key.slice(1));
+    }
+  }
   const sources = new Set(recommendations.map((recommendation) => recommendation.photo));
   for (const project of portfolio.projects) {
     if (project.cover) sources.add(project.cover);

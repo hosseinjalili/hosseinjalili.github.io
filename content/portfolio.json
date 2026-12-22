@@ -21,10 +21,40 @@
       "titleEn": "Smart Shelf",
       "role": "توسعهٔ فول‌استک",
       "roleEn": "Full-stack development",
-      "description": "به‌جز اپلیکیشن موبایل، تمام بخش‌های نرم‌افزاری قفسهٔ هوشمند را خودم پیاده‌سازی کردم، از رابط وب تا سرویس‌های بک‌اند.",
+      "description": "رابط وب، سرویس‌های بک‌اند و ارتباط نرم‌افزار با قفسه‌ها را پیاده‌سازی کردم. اپلیکیشن موبایل بخش جداگانه‌ای از پروژه بود.",
       "descriptionEn": "I implemented the entire software system, from the web interface to the backend services, with the exception of the mobile app.",
       "featured": true,
-      "illustration": "shelf"
+      "illustration": "shelf",
+      "slug": "smart-shelf",
+      "summary": "موجودی انبار لزوماً نشان نمی‌دهد چند قلم کالا جلوی چشم مشتری مانده است. قفسهٔ هوشمند موجودی را در محل عرضه اندازه می‌گیرد.",
+      "summaryEn": "A warehouse count can’t tell a store how much stock is still on display. Smart Shelf monitors products where shoppers actually find them.",
+      "stack": [
+        "IoT",
+        "Web",
+        "Backend"
+      ],
+      "story": [
+        {
+          "title": "از تعریف کالا تا پایش قفسه",
+          "titleEn": "From catalog to shelf",
+          "body": "کاربر ابتدا کالا و دسته‌بندی آن را تعریف می‌کند، حداقل موجودی را مشخص می‌کند و کالا را به قفسه وصل می‌کند. با این ارتباط، عددی که حسگر می‌فرستد به یک کالای مشخص در فروشگاه مربوط می‌شود.",
+          "bodyEn": "Store staff define a product, assign a category, set its minimum stock level and link it to a shelf. That link gives a sensor reading a specific meaning in the product catalog."
+        },
+        {
+          "title": "دو عدد برای یک تصمیم",
+          "titleEn": "Two numbers behind a restocking decision",
+          "body": "حداقل موجودی برای هر کالا جداگانه تعریف می‌شود. در بخش وب و سرویس‌های پشت آن، اطلاعات کالا و قفسه را به دادهٔ لحظه‌ای حسگر وصل کردم تا بتوان موجودی فعلی را با حد تعیین‌شده برای همان کالا مقایسه کرد.",
+          "bodyEn": "Each product has its own minimum. I connected the product and shelf records to live readings in the web application and backend services so staff could compare the current count with the right threshold."
+        }
+      ],
+      "gallery": [
+        {
+          "image": "/media/projects/smart-shelf.webp",
+          "caption": "نمای محصول در اپ موبایل. توسعهٔ اپ را همکارانم انجام دادند.",
+          "captionEn": "The mobile app is shown for context. I worked on the web and backend."
+        }
+      ],
+      "source": "https://fusoft-co.com/project/اپلیکیشن-قفسه-هوشمند/"
     },
     {
       "id": "3415c569-102c-4a49-a843-d0e12954ec58",
@@ -36,7 +66,42 @@
       "descriptionEn": "I managed Rana Story and wrote code for both its website and its mobile app.",
       "featured": true,
       "illustration": "rana",
-      "website": "https://ranastory.com/"
+      "website": "https://ranastory.com/",
+      "slug": "rana-story",
+      "summary": "رعنا استوری یک کتابخانهٔ کودک است. خانواده‌ها می‌توانند در وب قصه‌ای کوتاه پیدا کنند یا در اپ، همراه با روایت صوتی، صفحه‌های یک کتاب مصور را ورق بزنند.",
+      "summaryEn": "Rana Story is a children’s library. Families can find a short story on the web or turn the pages of an illustrated book while listening in the app.",
+      "story": [
+        {
+          "title": "یک قصه، دو شیوهٔ استفاده",
+          "titleEn": "Two ways into a story",
+          "body": "گاهی پدر و مادر چند دقیقه برای پخش یک قصه فرصت دارند. در سایت، قصه‌های صوتی بر اساس مدت پخش دسته‌بندی شده‌اند. در اپ، کودک کتاب را از روی جلد انتخاب می‌کند و می‌تواند تصویر و متن را همراه روایت دنبال کند.",
+          "bodyEn": "A parent may have only a few minutes for a story. The website groups audio stories by running time. In the app, children choose a book by its cover and follow the illustrations and text alongside the narration."
+        },
+        {
+          "title": "از قفسه تا صفحهٔ کتاب",
+          "titleEn": "From shelf to page",
+          "body": "در اپلیکیشن، انتخاب یک جلد کاربر را به معرفی کتاب می‌رساند. بعد از انتخاب کتاب، فضای خواندن به تصویر، متن و ورق زدن اختصاص دارد. در کنار مدیریت پروژه، روی پیاده‌سازی این تجربه در موبایل و توسعهٔ وب‌سایت کار کردم.",
+          "bodyEn": "Selecting a cover in the app opens a book preview. Inside the reader, the illustration, text and page controls take priority. I managed the project and worked directly on both the mobile reading experience and the website."
+        }
+      ],
+      "gallery": [
+        {
+          "image": "/media/projects/rana-story.webp",
+          "caption": "کتابخانه و انتخاب کتاب از روی جلد",
+          "captionEn": "Browsing the library by cover"
+        },
+        {
+          "image": "/media/projects/reading.webp",
+          "caption": "نمای مطالعهٔ کتاب مصور در اپ رعنا استوری",
+          "captionEn": "The illustrated reader in the Rana Story app"
+        },
+        {
+          "image": "/media/projects/audio.webp",
+          "caption": "فهرست قصه‌های صوتی",
+          "captionEn": "The audio story catalog"
+        }
+      ],
+      "source": "https://fusoft-co.com/project/rana-story/"
     },
     {
       "id": "5628ce57-0aaf-4d46-b663-b4ee2eb5f45f",
@@ -54,7 +119,42 @@
       "role": "طراحی تجربهٔ کاربری و توسعهٔ فرانت‌اند",
       "roleEn": "UI/UX design and frontend development",
       "description": "طراحی رابط و تجربهٔ کاربری و پیاده‌سازی کامل فرانت‌اند سامانهٔ ارزیابی کارکنان را انجام دادم.",
-      "descriptionEn": "I designed the user experience and implemented the complete frontend for the employee assessment system."
+      "descriptionEn": "I designed the user experience and implemented the complete frontend for the employee assessment system.",
+      "slug": "assessment",
+      "summary": "در کلینیک مدیریت توانیر، ارزیاب‌ها مشاهداتشان را ثبت می‌کنند و مدیران نتیجه را برای هر فرد یا در مقایسه با یک گروه می‌بینند.",
+      "summaryEn": "At Tavanir’s assessment center, assessors record observations and managers review individual results or compare a group.",
+      "story": [
+        {
+          "title": "هر نقش، یک کار متفاوت",
+          "titleEn": "Different tasks for different roles",
+          "body": "رابط کاربری سامانه را از ابتدا تا انتها پیاده‌سازی کردم. ارزیاب باید فرد و فرم درست را پیدا کند و بداند کدام پرسش‌ها هنوز پاسخ ندارند. نمایش تعداد موارد بی‌پاسخ در کنار هر فرم کمک می‌کند کار باقی‌مانده از همان صفحهٔ انتخاب مشخص باشد.",
+          "bodyEn": "I implemented the complete frontend. Assessors need to find the right person and form, then see what remains unfinished. Each form shows its unanswered count on the selection screen."
+        },
+        {
+          "title": "از فرم به گزارش",
+          "titleEn": "From forms to reports",
+          "body": "در گزارش فردی می‌شود امتیاز شایستگی‌های مختلف را روی نمودار مقایسه کرد. برای رتبه‌بندی، اول باید مشخص شود فرد با چه کسانی مقایسه می‌شود. در صفحهٔ گزارش، کاربر می‌تواند گروه مقایسه را بر اساس شغل، تحصیلات و سابقهٔ کار انتخاب کند.",
+          "bodyEn": "An individual report shows the competency profile as a chart. For rankings, the user first chooses a comparison group using filters such as job and experience. The views answer different questions about a person’s results and the group used for comparison."
+        }
+      ],
+      "gallery": [
+        {
+          "image": "/media/projects/assessment.webp",
+          "caption": "تعیین معیارهای گزارش رتبه‌بندی",
+          "captionEn": "Selecting criteria for a ranking report"
+        },
+        {
+          "image": "/media/projects/report.webp",
+          "caption": "مقایسهٔ مؤلفه‌های شایستگی",
+          "captionEn": "Comparing competency measures"
+        },
+        {
+          "image": "/media/projects/styles.webp",
+          "caption": "نمایش مؤلفه‌های سبک مدیریتی",
+          "captionEn": "A management style profile"
+        }
+      ],
+      "source": "https://fusoft-co.com/project/management-software/"
     },
     {
       "id": "5fed3425-9d13-45ef-9b9b-0e68e1b9332d",
@@ -62,8 +162,19 @@
       "titleEn": "Nahayatnegar Fundamental Analysis",
       "role": "توسعهٔ فول‌استک",
       "roleEn": "Full-stack development",
-      "description": "در تیم تحلیل بنیادی بازار سرمایه، روی رابط کاربری و سرویس‌های بک‌اند کار کردم.",
-      "descriptionEn": "I contributed to the user interface and backend services for a capital markets analysis platform."
+      "description": "از اوت ۲۰۱۷ تا آوریل ۲۰۱۸ به‌عنوان توسعه‌دهندهٔ فول‌استک در تیم N2Funda کارگزاری نهایت‌نگر فعالیت کردم.",
+      "descriptionEn": "I worked as a full-stack developer on Nahayatnegar’s N2Funda team from August 2017 to April 2018.",
+      "slug": "fundamental-analysis",
+      "summary": "سامانهٔ N2Funda ابزاری برای تحلیل بنیادی بازار سرمایه بود.",
+      "summaryEn": "N2Funda was a platform for fundamental analysis in the capital markets.",
+      "story": [
+        {
+          "title": "از سرویس تا رابط تحلیلگر",
+          "titleEn": "From service to analyst interface",
+          "body": "کارم هم توسعهٔ سرویس‌های بک‌اند را در بر می‌گرفت و هم پیاده‌سازی رابط کاربری را. به این ترتیب مسیر داده را از خروجی سرویس تا آنچه تحلیلگر روی صفحه می‌دید دنبال می‌کردم.",
+          "bodyEn": "My work covered backend services and the interface used by analysts. I worked on both sides of the data flow, from the response returned by a service to the way its contents appeared on screen."
+        }
+      ]
     },
     {
       "id": "7e96cb4a-9a45-4438-98b2-331af1a7ec4a",
@@ -72,7 +183,32 @@
       "role": "مدیریت پروژه و مشارکت در توسعه",
       "roleEn": "Project management and development",
       "description": "مسئولیت اصلی من مدیریت پروژه بود. در توسعهٔ بخشی از وب‌اپلیکیشن هم مشارکت داشتم.",
-      "descriptionEn": "I primarily managed the project and also contributed code to the web app."
+      "descriptionEn": "I primarily managed the project and also contributed code to the web app.",
+      "slug": "varanegar",
+      "summary": "نسخهٔ وب ورانگر فرایندهای فروش و پخش را کنار هم قرار می‌دهد. کاربر می‌تواند هنگام ثبت سفارش، اطلاعات کالا، انبار و قیمت را هم بررسی کند.",
+      "summaryEn": "Varanegar brings sales and distribution into a web application. A user working on an order can also check product, inventory and pricing records.",
+      "story": [
+        {
+          "title": "یک سفارش، چند بخش مرتبط",
+          "titleEn": "One order across several modules",
+          "body": "ثبت سفارش به اطلاعات کالا و نرخ فروش وابسته است. در ادامه ممکن است همان سفارش به دریافت وجه یا برگشت از فروش برسد. در نسخهٔ وب، کاربر می‌تواند چند زبانهٔ کاری را هم‌زمان باز نگه دارد و بین این بخش‌ها جابه‌جا شود.",
+          "bodyEn": "Order entry depends on product details and pricing. Later, the same sale can lead to a payment or a return. Multiple work tabs keep these views available while the user moves between tasks."
+        },
+        {
+          "title": "سهم من در نسخهٔ وب",
+          "titleEn": "My role on the web team",
+          "body": "از سال ۱۳۹۹ تا ۱۴۰۱، تیم فیوسافت روی نسخهٔ وب ورانگر کار کرد. نقش اصلی من مدیریت پروژه بود و در پیاده‌سازی بخشی از وب‌اپلیکیشن هم مشارکت کردم. پشتیبانی از چند زبان یکی از نیازهای مشترک بخش‌های مختلف این نسخه بود.",
+          "bodyEn": "FuSoft worked on the web version of Varanegar from 1399 to 1401 in the Iranian calendar. I managed the project and contributed code to part of the application. Multilingual support was a shared requirement across modules."
+        }
+      ],
+      "gallery": [
+        {
+          "image": "/media/projects/varanegar.webp",
+          "caption": "صفحهٔ ورود و محیط کاری نسخهٔ وب ورانگر",
+          "captionEn": "Sign-in and workspace in the web application"
+        }
+      ],
+      "source": "https://fusoft-co.com/project/وب-اپلیکیشن-ورانگر/"
     },
     {
       "id": "39be074b-88bd-48e5-a413-f5ba5147a887",
@@ -80,11 +216,64 @@
       "titleEn": "Vajehbaz",
       "role": "پروژهٔ شخصی · طراحی و توسعهٔ بازی",
       "roleEn": "Personal project · Game design and development",
-      "description": "یک بازی آنلاین دونفره برای ساختن واژه‌های فارسی طراحی کردم. بازیکن‌ها با حروف مشترک، در رقابتی زمانی یا امتیازی به مصاف هم می‌روند.",
-      "descriptionEn": "I built a two-player Persian word game. Players use the same set of letters and race against the clock or compete for a target score.",
+      "description": "طراحی و توسعهٔ بازی، از تعامل با چرخ حروف تا منطق امتیازدهی و هماهنگی دو بازیکن، کار خودم بود.",
+      "descriptionEn": "I designed and built the game, from the letter wheel to scoring and synchronization between players.",
       "website": "https://play.fusoft-co.com/",
       "websiteIr": "https://vb.fusoft.ir/",
-      "isGame": true
+      "isGame": true,
+      "slug": "vajehbaz",
+      "summary": "هر دو بازیکن با حروف یکسانی بازی می‌کنند. امتیاز هر واژه فقط به کسی می‌رسد که زودتر آن را ثبت کند.",
+      "summaryEn": "Two players share a wheel of Persian letters. Each word scores once, for the first player to claim it.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "MariaDB",
+        "PWA"
+      ],
+      "story": [
+        {
+          "title": "از دعوت تا اولین واژه",
+          "titleEn": "From invitation to first word",
+          "body": "بازیکن می‌تواند با همان چرخی که روی صفحهٔ اول می‌بیند تمرین کند. برای رقابت، یک اتاق می‌سازد و لینک یا کد هفت‌رقمی را برای حریف می‌فرستد. انتخاب حروف را هم به دو روش پیاده کردم تا بازیکن با کشیدن انگشت روی حروف یا انتخاب تک‌تک آن‌ها واژه بسازد.",
+          "bodyEn": "Players can practice on the first screen, then invite a friend with a link or a seven-digit room code. I built two ways to enter a word on the same wheel. Players can trace a path across the letters or select them one at a time."
+        },
+        {
+          "title": "اگر هر دو نفر یک واژه را پیدا کنند چه می‌شود؟",
+          "titleEn": "What if both players find the same word?",
+          "body": "هر بار که امتیاز ثبت می‌شود، نسخهٔ وضعیت اتاق تغییر می‌کند. اگر دو درخواست هم‌زمان برسند، سرور تغییر دوم را فقط در صورتی ذخیره می‌کند که نسخه هنوز معتبر باشد. در غیر این صورت وضعیت تازه را می‌خواند و واژه را دوباره بررسی می‌کند. به این ترتیب یک واژه دو بار امتیاز نمی‌گیرد.",
+          "bodyEn": "Each room has a revision number. When guesses arrive together, the server saves an update only if its revision still matches the stored room. If another guess got there first, the server reads the latest state and checks the word again. That keeps the same word from scoring twice."
+        },
+        {
+          "title": "حروف فارسی و امتیاز بازی",
+          "titleEn": "Persian letters and scoring",
+          "body": "برای اینکه تفاوت صفحه‌کلیدها روی نتیجه اثر نگذارد، «ي» و «ك» عربی را قبل از بررسی پاسخ به «ی» و «ک» فارسی تبدیل کردم. در مسابقهٔ امتیازی هم سرور فقط مجموعه‌حروفی را انتخاب می‌کند که حتی اگر امتیازها بین دو نفر تقسیم شوند، باز هم یکی بتواند به هدف برسد.",
+          "bodyEn": "I normalize Arabic and Persian forms of yeh and kaf before matching guesses. For a score-based round, the server selects a board with enough points for one player to reach the target even when the players split the words."
+        },
+        {
+          "title": "هماهنگی دو صفحه",
+          "titleEn": "Keeping the two screens in sync",
+          "body": "رابط بازی روی دستگاه هر بازیکن اجرا می‌شود. سرور وضعیت مشترک اتاق را در MariaDB نگه می‌دارد. وقتی بازیکن به تب بازی برمی‌گردد، صفحه آخرین وضعیت را از سرور می‌گیرد تا امتیاز و زمان مسابقه به‌روز شوند.",
+          "bodyEn": "Each device renders its own game screen. The Node.js server stores the shared room in MariaDB. When a player returns to the game tab, the client requests the current room state to refresh scores and the clock."
+        }
+      ],
+      "gallery": [
+        {
+          "image": "/media/projects/vajehbaz.webp",
+          "caption": "رقابت دو نفره و مسیر انتخاب حروف",
+          "captionEn": "A live round and the path traced across the wheel"
+        },
+        {
+          "image": "/media/projects/setup.webp",
+          "caption": "انتخاب سطح، زمان و امتیاز هدف",
+          "captionEn": "Choosing difficulty, time and target score"
+        },
+        {
+          "image": "/media/projects/result.webp",
+          "caption": "نتیجهٔ مسابقه و کارت قابل اشتراک",
+          "captionEn": "Final scores and the shareable winner card"
+        }
+      ]
     }
   ]
 }

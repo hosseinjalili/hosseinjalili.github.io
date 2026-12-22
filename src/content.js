@@ -28,12 +28,32 @@ const pages = {
   "/categories/": "دسته‌بندی نوشته‌ها",
   "/tags/": "برچسب نوشته‌ها",
 };
+export const studies = portfolio.projects.filter(
+  (p) => p.slug && p.summary && p.story?.length,
+);
+export const projectPath = (project) => "/projects/" + project.slug + "/";
+const studyRoutes = new Map(
+  studies.map((project) => [projectPath(project), project]),
+);
+export const studyAt = (path) => studyRoutes.get(path);
 export const routes = [
+  ...studyRoutes.keys(),
   ...Object.keys(pages),
   ...["Yonus88", "Swallow", "Hope"].map((slug) => "/life/" + slug + "/"),
   "/404.html",
 ];
 export function metadata(path, posts, lang = "fa") {
+  const project = studyAt(path);
+  if (project)
+    return lang === "en"
+      ? {
+          title: project.titleEn + " | " + profile.englishName,
+          description: project.summaryEn,
+        }
+      : {
+          title: project.title + " | " + profile.name,
+          description: project.summary,
+        };
   const post = posts.find((p) => p.url === path);
   if (lang === "en") {
     const labels = {

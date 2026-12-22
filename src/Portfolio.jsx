@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useLanguage, Link } from "./locale";
-import { profile, portfolio } from "./content";
+import { profile, portfolio, studies, projectPath } from "./content";
 import { employers, workMonths } from "./resume";
 import { useCurrentMonth } from "./useCurrentMonth";
 import ProjectDiagram from "./ProjectDiagram";
@@ -66,7 +66,7 @@ export function Statistics() {
   );
 }
 
-function httpsUrl(value) {
+export function httpsUrl(value) {
   if (!value) return;
   try {
     const url = new URL(value);
@@ -77,7 +77,7 @@ function httpsUrl(value) {
   }
 }
 
-function ProjectLink({ project, detail = false }) {
+export function ProjectLink({ project, detail = false }) {
   const { t } = useLanguage();
   const primary = httpsUrl(project.website);
   const mirror = httpsUrl(project.websiteIr);
@@ -164,6 +164,25 @@ function ProjectInfo({ project, onClose }) {
   );
 }
 
+function ProjectEntry({ project, select, children, className }) {
+  if (studies.includes(project))
+    return (
+      <Link className={className} href={projectPath(project)}>
+        {children}
+      </Link>
+    );
+  return (
+    <button
+      className={className}
+      type="button"
+      aria-haspopup="dialog"
+      onClick={() => select(project)}
+    >
+      {children}
+    </button>
+  );
+}
+
 export function Projects({ all = false }) {
   const { t } = useLanguage();
   const [active, select] = useState(null);
@@ -193,11 +212,7 @@ export function Projects({ all = false }) {
       <div className="featured-grid">
         {featured.map((p) => (
           <div key={p.id}>
-            <button
-              className="project"
-              aria-haspopup="dialog"
-              onClick={() => select(p)}
-            >
+            <ProjectEntry project={p} className="project" select={select}>
               <span className="project-art">
                 <ProjectDiagram project={p} />
               </span>
@@ -206,7 +221,7 @@ export function Projects({ all = false }) {
                 {arrow}
               </span>
               <span className="project-role">{t(p.role, p.roleEn)}</span>
-            </button>
+            </ProjectEntry>
             <ProjectLink project={p} />
           </div>
         ))}
@@ -215,11 +230,15 @@ export function Projects({ all = false }) {
         <div className="project-list">
           {more.map((p) => (
             <div className="project-row" key={p.id}>
-              <button aria-haspopup="dialog" onClick={() => select(p)}>
+              <ProjectEntry
+                className="project-entry"
+                project={p}
+                select={select}
+              >
                 <strong>{t(p.title, p.titleEn)}</strong>
                 <span className="project-role">{t(p.role, p.roleEn)}</span>
                 {arrow}
-              </button>
+              </ProjectEntry>
               <ProjectLink project={p} />
             </div>
           ))}

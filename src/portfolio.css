@@ -75,7 +75,7 @@
   gap: clamp(18px, 2.2vw, 32px);
 }
 .project,
-.project-list button {
+.project-list .project-entry {
   text-align: start;
   padding: 0;
   display: block;
@@ -128,7 +128,7 @@
   flex-shrink: 0;
 }
 .project:hover .project-title,
-.project-list button:hover strong {
+.project-list .project-entry:hover strong {
   color: var(--accent);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -165,7 +165,7 @@
   gap: 16px;
   border-top: 1px solid var(--line);
 }
-.project-list button {
+.project-list .project-entry {
   flex: 1;
   min-width: 0;
   display: grid;
@@ -338,13 +338,13 @@ footer.wrap {
   .project-row {
     display: block;
   }
-  .project-row:has(.project-link) button {
+  .project-row:has(.project-link) .project-entry {
     padding-bottom: 0;
   }
   .project-row .project-link {
     margin-bottom: 6px;
   }
-  .project-list button {
+  .project-list .project-entry {
     grid-template-columns: 1fr auto;
     gap: 3px 12px;
     padding: 14px 0;

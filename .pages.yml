@@ -99,3 +99,29 @@ content:
             options:
               extensions: [jpg, jpeg, png, webp, avif]
               rename: safe
+
+          - name: slug
+            label: نشانی صفحهٔ پروژه
+            description: برای صفحهٔ مستقل، نام انگلیسی با حروف کوچک و خط تیره، معرفی دو زبانه و بخش‌های متن را تکمیل کنید. برای نمایش پنجرهٔ کوتاه این فیلد را خالی بگذارید.
+            type: string
+          - { name: summary, label: مقدمهٔ صفحه, type: text }
+          - { name: summaryEn, label: مقدمهٔ انگلیسی, type: text }
+          - { name: source, label: نشانی معرفی در فیوسافت, type: string }
+          - { name: stack, label: فناوری‌ها, type: string, list: true }
+          - name: story
+            label: بخش‌های صفحهٔ پروژه
+            type: object
+            list: true
+            fields:
+              - { name: title, label: عنوان, type: string, required: true }
+              - { name: titleEn, label: عنوان انگلیسی, type: string, required: true }
+              - { name: body, label: متن, type: text, required: true }
+              - { name: bodyEn, label: متن انگلیسی, type: text, required: true }
+          - name: gallery
+            label: تصاویر پروژه
+            type: object
+            list: true
+            fields:
+              - { name: image, label: تصویر, type: image, required: true }
+              - { name: caption, label: زیرنویس تصویر, type: string, required: true }
+              - { name: captionEn, label: زیرنویس انگلیسی, type: string, required: true }

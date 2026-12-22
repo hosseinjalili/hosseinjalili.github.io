@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { profile, portfolio, formatDate, metadata } from "./content";
+import { studyAt, profile, portfolio, formatDate, metadata } from "./content";
 import {
   employers,
   education,
@@ -7,6 +7,7 @@ import {
   topSkills,
   workDuration,
 } from "./resume";
+import CaseStudy from "./CaseStudy";
 import { Statistics, Projects, Contact } from "./Portfolio";
 import about from "../_pages/about.md";
 import portraitPreview from "./assets/hossein-preview.webp?inline";
@@ -54,9 +55,10 @@ function Theme() {
 }
 function Header({ path, posts }) {
   const { lang, t } = useLanguage();
-  const active =
-    posts.some((p) => p.url === path) ||
-    ["/categories/", "/tags/"].includes(path)
+  const active = studyAt(path)
+    ? "/projects/"
+    : posts.some((p) => p.url === path) ||
+        ["/categories/", "/tags/"].includes(path)
       ? "/posts/"
       : path;
   return (
@@ -701,6 +703,8 @@ function Page({ path, posts }) {
   let page;
   if (post) page = <Article post={post} />;
   else if (path === "/") page = <Home posts={posts} />;
+  else if (studyAt(path))
+    page = <CaseStudy key={path} project={studyAt(path)} />;
   else if (path === "/projects/") page = <Projects all />;
   else if (path === "/resume/") page = <Resume />;
   else if (path === "/about/") page = <About />;
