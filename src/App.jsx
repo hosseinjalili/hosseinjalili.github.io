@@ -387,34 +387,11 @@ function Article({ post }) {
 }
 function ResumeDates({ start, end, duration }) {
   const { lang, t } = useLanguage();
-  const dateLabel = (value) => {
-    const monthKnown = value.length === 7;
-    const formatter = new Intl.DateTimeFormat(
-      lang === "fa" ? "fa-IR-u-ca-persian" : "en",
-      {
-        year: "numeric",
-        month: monthKnown ? "long" : undefined,
-        timeZone: "UTC",
-      },
-    );
-    // LinkedIn dates have month or year precision, so use the midpoint of the period.
-    const midpoint = monthKnown ? value + "-15" : value + "-07-01";
-    const date = new Date(midpoint + "T12:00:00Z");
-    if (lang === "fa" && monthKnown) {
-      const parts = formatter.formatToParts(date);
-      return (
-        parts.find((part) => part.type === "month").value +
-        " " +
-        parts.find((part) => part.type === "year").value
-      );
-    }
-    return formatter.format(date);
-  };
   return (
     <p className="resume-dates">
-      <time dateTime={start}>{dateLabel(start)}</time> {t("تا", "–")}{" "}
+      <time dateTime={start}>{formatDate(start, lang)}</time> {t("تا", "–")}{" "}
       {end ? (
-        <time dateTime={end}>{dateLabel(end)}</time>
+        <time dateTime={end}>{formatDate(end, lang)}</time>
       ) : (
         t("اکنون", "Present")
       )}

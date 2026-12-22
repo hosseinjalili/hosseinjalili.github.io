@@ -11,13 +11,30 @@ export const profile = {
   github: "https://github.com/hosseinjalili",
   email: "hossein.jalili@outlook.com",
 };
-export const formatDate = (value, lang = "fa") =>
-  new Intl.DateTimeFormat(lang === "en" ? "en" : "fa-IR", {
+// ISO values stay unchanged for <time>, sorting and feeds. For partial
+// résumé dates, the middle of the source period represents that month or year.
+export function formatDate(value, lang = "fa") {
+  const fa = lang === "fa";
+  const hasDay = value.length === 10;
+  const hasMonth = hasDay || value.length === 7;
+  const iso = hasDay ? value : value + (hasMonth ? "-15" : "-07-01");
+  const date = new Date(iso + "T12:00:00Z");
+  const formatter = new Intl.DateTimeFormat(fa ? "fa-IR" : "en-US", {
+    calendar: fa ? "persian" : "gregory",
+    numberingSystem: fa ? "arabext" : "latn",
     year: "numeric",
-    month: "long",
-    day: "numeric",
+    month: hasMonth ? "long" : undefined,
+    day: hasDay ? "numeric" : undefined,
     timeZone: "UTC",
-  }).format(new Date(value + "T12:00:00Z"));
+  });
+  if (fa && hasMonth && !hasDay) {
+    const parts = formatter.formatToParts(date);
+    const month = parts.find((part) => part.type === "month").value;
+    const year = parts.find((part) => part.type === "year").value;
+    return month + " " + year;
+  }
+  return formatter.format(date);
+}
 
 const pages = {
   "/": profile.name,
