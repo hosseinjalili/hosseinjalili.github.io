@@ -470,9 +470,15 @@ function Resume() {
         <Link className="textlink" href={profile.linkedin}>
           {t("پروفایل لینکدین", "LinkedIn profile")} {arrow}
         </Link>
-        <button className="textlink" onClick={() => window.print()}>
-          {t("چاپ", "Print")}
-        </button>
+        <a
+          className="textlink"
+          href={resumePath(lang)}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={t("باز کردن فایل PDF در برگهٔ جدید برای چاپ", "Open the PDF in a new tab to print")}
+        >
+          {t("چاپ PDF", "Print PDF")}
+        </a>
       </div>
       <dl className="resume-list">
         <dt>
